@@ -88,17 +88,33 @@ For an Allure report, add `--alluredir=results/allure-results`, then (with Java 
 
 ## GitHub Actions
 
+Two workflows: fast checks that gate every pull request, and a staged delivery pipeline for `main`.
+
 | Workflow | When | What |
 |---|---|---|
-| `pull-request.yml` | Every pull request and branch push | Lint, type check, fast profile on Python 3.12 and 3.13, coverage of at least 85%, reports saved |
-| `full-tests.yml` | Merges to `main`, nightly at 02:00 UTC, on request | WireMock started, Docker image built, full profile, reports saved, Allure report published |
-| `full-tests.yml` (live check) | Nightly, or on request | Checks the real reference service still matches the saved copy the mocks use |
+| `pull-request.yml` | Every pull request and branch push | Lint, type check, fast profile on Python 3.12 and 3.13, coverage of at least 85%. Required to pass before merging (ruleset on `main`) |
+| `full-tests.yml` (*Pipeline*) | Merges to `main`, nightly at 02:00 UTC, on request | The stages below |
+
+```
+1. Build and check  ->  2. Unit tests  ->  3. Integration tests  ->  4. Staging checks  ->  5. Release
+   lint, mypy,          dev                 test                     staging                 production
+   Docker image         tests/unit          real model, WireMock,    the image against       approval, then the image
+   built once                               the image                the real service        pushed to GitHub
+                                                                                             Container Registry
+                         \_____________________ one Allure report, published to GitHub Pages __________/
+```
+
+- Each stage runs only if the one before it passed, and every stage tests the same image built in stage 1.
+- Stages run in GitHub Environments (`dev`, `test`, `staging`, `production`), listed under *Deployments* on the
+  repository's home page. `production` needs an approval, so nothing is released without a person deciding.
+- The nightly run goes up to staging; it checks that `main` is still healthy but does not release.
+- Shared set-up steps are a composite action: `.github/actions/setup-python-project`.
 
 Each run shows a summary on its GitHub page, including the measured model accuracy.
 
 ### Test reports on GitHub Pages
 
-Every full-profile run on `main` publishes an [Allure](https://allurereport.org/) report to GitHub Pages:
+Every pipeline run on `main` publishes an [Allure](https://allurereport.org/) report to GitHub Pages:
 **https://qmultiverse.github.io/payment-address-ml-github-actions/**
 
 - The page lists the last 10 runs, newest first, with their results; older reports are removed, like Jenkins'
