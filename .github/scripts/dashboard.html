@@ -106,7 +106,8 @@
       <details><summary>Table view</summary><div id="accuracy-table"></div></details>
     </section>
     <section class="card" id="coverage-card">
-      <header><h2>Code coverage per run</h2><span class="note">Unit and integration stages combined, lines and branches</span></header>
+      <header><h2>Code coverage per run</h2></header>
+      <p class="legend">Unit and integration stages combined, lines and branches</p>
       <div class="chart" id="coverage"></div>
       <details><summary>Table view</summary><div id="coverage-table"></div></details>
     </section>
@@ -160,6 +161,7 @@ const pct = (v, digits = 1) => v == null ? "–" : `${(v * 100).toFixed(digits)}
 const secs = v => v == null ? "–" : v >= 90 ? `${Math.floor(v / 60)} min ${Math.round(v % 60)} s` : `${Math.round(v)} s`;
 const tickDigits = v => Math.abs(v * 100 - Math.round(v * 100)) < 1e-6 ? 0 : 1;
 const runLabel = run => `#${run.number}`;
+const lastRuns = n => n === 1 ? "the last run" : `the last ${n} runs`;
 const when = run => run.started ? new Date(run.started).toLocaleString(undefined,
   { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
 function statusBadge(result) {
@@ -244,8 +246,14 @@ function lineChart(target, card, runs, series, refs, format, domain) {
       fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
     const [li, lv] = points[points.length - 1];
     svg.append(svgEl("circle", { cx: x(li), cy: y(lv), r: 4, fill: s.color, stroke: "var(--surface-1)", "stroke-width": 2 }));
-    if (!refs.some(r => Math.abs(y(r.value) - y(lv)) < 12))
-      svg.append(svgEl("text", { x: x(li) + 8, y: y(lv) + 4, class: "end-label" }, format(lv)));
+    // the end label sits right of the last point; if it would run into a minimum's label, it moves above or below it
+    const labelX = x(li) + 8, reachesRefLabels = labelX + 44 > m.left + pw + 6;
+    let labelY = y(lv) + 4;
+    for (const r of refs) {
+      const ry = y(r.value);
+      if (reachesRefLabels && Math.abs(ry - y(lv)) < 14) labelY = y(lv) <= ry ? ry - 12 : ry + 18;
+    }
+    svg.append(svgEl("text", { x: labelX, y: labelY, class: "end-label" }, format(lv)));
   }
 
   // crosshair + one tooltip for every series at the run under the pointer; keyboard focus does the same
@@ -381,12 +389,14 @@ function render(history) {
   const minimum = key => { for (const r of runs.slice().reverse()) { const m = (r.measures || {})[key]; if (m) return m.minimum; } return null; };
   const stageTime = run => STAGES.reduce((s, st) => s + ((run.stages[st.key] || {}).seconds || 0), 0);
   document.getElementById("subtitle").textContent =
-    `Trends across the last ${runs.length} pipeline runs on main (${runLabel(runs[0])} to ${runLabel(last)}).`;
+    runs.length === 1
+      ? `Trends across pipeline runs on main, from the first recorded run (${runLabel(last)}).`
+      : `Trends across the last ${runs.length} pipeline runs on main (${runLabel(runs[0])} to ${runLabel(last)}).`;
 
   const accLast = ACCURACY.map(a => [a, measure(last, a.key), minimum(a.key)]);
   document.getElementById("tiles").replaceChildren(
     tile("Last run", null, `${runLabel(last)} · ${when(last)} · ${last.trigger}`, statusBadge(last.result)),
-    tile(`Pass rate, last ${recent.length} runs`, pct(passRate, 0), `${recent.filter(r => r.result === "passed").length} of ${recent.length} passed`),
+    tile(`Pass rate, ${lastRuns(recent.length)}`, pct(passRate, 0), `${recent.filter(r => r.result === "passed").length} of ${recent.length} passed`),
     ...accLast.map(([a, v, min]) => tile(`Accuracy: ${a.name.toLowerCase()}`, pct(v), min == null ? "" : `minimum ${pct(min, 0)}`)),
     tile("Coverage", last.coverage == null ? "–" : `${last.coverage.toFixed(1)}%`, "unit + integration"),
     tile("Pipeline time", secs(stageTime(last)), "stages 1–4, last run"),
@@ -428,7 +438,7 @@ function render(history) {
     const c = counts.get(t) || { failures: 0, last: run };
     c.failures += 1; c.last = run; counts.set(t, c);
   }));
-  document.getElementById("failing-note").textContent = `Across the last ${runs.length} runs`;
+  document.getElementById("failing-note").textContent = `Across ${lastRuns(runs.length)}`;
   const target = document.getElementById("failing");
   if (!counts.size) { target.replaceChildren(el("p", { class: "empty" }, "No test has failed in these runs.")); return; }
   const rows = [...counts.entries()].sort((a, b) => b[1].failures - a[1].failures).map(([name, c]) => {
