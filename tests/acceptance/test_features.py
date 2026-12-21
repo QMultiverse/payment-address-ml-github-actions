@@ -1,4 +1,5 @@
 """Runs every scenario in tests/acceptance/features."""
 from pytest_bdd import scenarios
 
-scenarios("reference_data.feature", "prediction.feature", "model_quality.feature", "command_line.feature")
+# The whole folder, so a feature file that is added or renamed is picked up without changing this file.
+scenarios(".")
