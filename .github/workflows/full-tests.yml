@@ -33,7 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: ./.github/actions/setup-python-project
 
@@ -53,7 +53,7 @@ jobs:
       - name: Save the image for the later stages
         run: docker save "$APP_IMAGE" | gzip > "$RUNNER_TEMP/image.tar.gz"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: app-image
           path: ${{ runner.temp }}/image.tar.gz
@@ -70,7 +70,7 @@ jobs:
       PIPELINE_STAGE: Stage 2 - Unit tests (dev)
       COVERAGE_FILE: results/coverage.dat  # kept with the results, so the report job can combine the stages
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: ./.github/actions/setup-python-project
 
@@ -86,7 +86,7 @@ jobs:
         if: always()
         run: python .github/scripts/test_summary.py results/junit.xml >> "$GITHUB_STEP_SUMMARY"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: results-dev
@@ -105,11 +105,11 @@ jobs:
       PIPELINE_STAGE: Stage 3 - Integration tests (test)
       COVERAGE_FILE: results/coverage.dat
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: ./.github/actions/setup-python-project
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: app-image
           path: ${{ runner.temp }}
@@ -137,7 +137,7 @@ jobs:
         if: failure()
         run: docker compose logs wiremock
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: results-test
@@ -159,11 +159,11 @@ jobs:
       LIVE_CHECK: "1"
       PIPELINE_STAGE: Stage 4 - Staging checks (staging)
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: ./.github/actions/setup-python-project
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: app-image
           path: ${{ runner.temp }}
@@ -182,7 +182,7 @@ jobs:
         if: always()
         run: python .github/scripts/test_summary.py results/junit.xml >> "$GITHUB_STEP_SUMMARY"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: results-staging
@@ -205,7 +205,7 @@ jobs:
       group: production
       cancel-in-progress: false
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: app-image
           path: ${{ runner.temp }}
@@ -250,9 +250,9 @@ jobs:
       ALLURE_SHA256: 43da085ce226c239c886d2818e4eec7be2a9a09ac0f3f42a6b092cdb27be696e
       KEEP_RUNS: "10"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: results-*
           path: stages
@@ -265,7 +265,7 @@ jobs:
           done
           ls stages
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
 
@@ -289,7 +289,7 @@ jobs:
             -o jobs.json
           python .github/scripts/collect_metrics.py stages --jobs jobs.json --coverage coverage.json -o metrics.json
 
-      - uses: actions/setup-java@v4  # the Allure command line runs on Java
+      - uses: actions/setup-java@v6  # the Allure command line runs on Java
         with:
           distribution: temurin
           java-version: "21"
