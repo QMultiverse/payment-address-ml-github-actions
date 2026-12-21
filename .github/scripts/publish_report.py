@@ -112,9 +112,9 @@ def index_page(runs: list[dict[str, Any]], keep: int) -> str:
 </head>
 <body>
 <h1>Test reports: payment address country</h1>
-<p>Allure reports from the full test profile (real model, WireMock, Docker image) on <code>main</code>:
-after every merge, every night and on request. The last {keep} runs are kept; each report's
-trend charts reach further back.</p>
+<p>Allure reports from the pipeline on <code>main</code> (unit tests, integration tests with the real model,
+WireMock and the Docker image, and staging checks against the real service): after every merge, every night
+and on request. The last {keep} runs are kept; each report's trend charts reach further back.</p>
 {latest}
 <table>
 <thead><tr><th>Run</th><th>Result</th><th>Started</th><th>Trigger</th><th>Commit</th>

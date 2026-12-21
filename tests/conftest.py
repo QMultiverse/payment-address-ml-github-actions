@@ -10,6 +10,9 @@ Test profile (environment variable TEST_PROFILE):
                     Tests marked real_model or docker are skipped. Used for pull requests: seconds.
     full            the real trained model, and WireMock in Docker as the reference service. Everything runs.
 
+Pipeline stage (environment variable PIPELINE_STAGE, set by the pipeline workflow): each test is labelled with it,
+so the combined Allure report groups the tests by the stage that ran them.
+
 Both profiles serve the same replies: the `responses` mock is built from the WireMock files in
 wiremock/mappings, so the fast and full runs cannot drift apart.
 """
@@ -20,6 +23,7 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
+import allure
 import pytest
 import requests
 
@@ -43,7 +47,10 @@ def pytest_report_header() -> str:
 def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item]) -> None:
     """Add each test's level marker, and skip what the current profile cannot run."""
     live = os.environ.get("LIVE_CHECK") == "1"
+    stage = os.environ.get("PIPELINE_STAGE")
     for item in items:
+        if stage:
+            item.add_marker(allure.parent_suite(stage))
         level = Path(item.path).resolve().relative_to(TESTS.resolve()).parts[0]
         if level in ("unit", "integration", "acceptance"):
             item.add_marker(getattr(pytest.mark, level))

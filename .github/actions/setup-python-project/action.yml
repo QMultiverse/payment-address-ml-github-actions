@@ -1,0 +1,21 @@
+# Shared by every pipeline stage: Python with a pip cache, and the project with its development tools.
+name: Set up the Python project
+description: Install Python (with a pip cache) and the project with its dev dependencies.
+
+inputs:
+  python-version:
+    description: Python version to install
+    default: "3.13"
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+        cache: pip
+        cache-dependency-path: pyproject.toml
+
+    - name: Install the project
+      shell: bash
+      run: pip install -e ".[dev]"

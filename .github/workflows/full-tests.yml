@@ -1,6 +1,17 @@
-# The full test profile: the real model, WireMock as the reference service, and the product's Docker image.
-# Runs after every merge to main, every night, and on request.
-name: Full tests
+# The delivery pipeline for main: each stage runs only when the one before it passed.
+#
+#   1. Build and check   lint, type check, and the Docker image built once; every later stage uses this image
+#   2. Unit tests        environment dev:        tests/unit
+#   3. Integration       environment test:       tests/integration and tests/acceptance, with the real model,
+#                                                WireMock as the reference service, and the image
+#   4. Staging           environment staging:    the live checks: the image against the real reference service
+#   5. Release           environment production: waits for approval, then pushes the image to GitHub Container
+#                                                Registry (not on the nightly run)
+#   Report               one Allure report covering every stage, published to GitHub Pages (last 10 runs kept)
+#
+# Pull requests have their own, faster checks (pull-request.yml).
+# The file keeps its first name (full-tests.yml) so that run numbers, published reports and trend history continue.
+name: Pipeline
 
 on:
   push:
@@ -8,49 +19,107 @@ on:
   schedule:
     - cron: "0 2 * * *"  # every night at 02:00 UTC
   workflow_dispatch:
-    inputs:
-      live_check:
-        description: Also check the real reference data service on the internet
-        type: boolean
-        default: false
-
-concurrency:
-  group: full-tests-${{ github.ref }}
-  cancel-in-progress: false
 
 permissions:
   contents: read
 
+env:
+  APP_IMAGE: address-country:ci
+
 jobs:
-  full-tests:
-    name: Full tests (real model, WireMock, Docker)
+  build:
+    name: 1. Build and check
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    env:
-      TEST_PROFILE: full
-      WIREMOCK_URL: http://localhost:8089
-      APP_IMAGE: address-country:ci
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.13"
-          cache: pip
-          cache-dependency-path: pyproject.toml
+      - uses: ./.github/actions/setup-python-project
 
-      - name: Install
-        run: pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check --output-format=github .
+
+      - name: Type check
+        run: mypy
+
+      - name: Build the Docker image
+        run: >-
+          docker build -t "$APP_IMAGE"
+          --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          --label "org.opencontainers.image.revision=$GITHUB_SHA"
+          .
+
+      - name: Save the image for the later stages
+        run: docker save "$APP_IMAGE" | gzip > "$RUNNER_TEMP/image.tar.gz"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-image
+          path: ${{ runner.temp }}/image.tar.gz
+          retention-days: 1
+
+  unit-tests:
+    name: 2. Unit tests (dev)
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: dev
+    env:
+      TEST_PROFILE: fast
+      PIPELINE_STAGE: Stage 2 - Unit tests (dev)
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/setup-python-project
+
+      - name: Unit tests
+        run: >-
+          pytest tests/unit
+          --junitxml=results/junit.xml
+          --html=results/report.html --self-contained-html
+          --cov --cov-report=term --cov-report=xml:results/coverage.xml
+          --alluredir=results/allure-results
+
+      - name: Test summary
+        if: always()
+        run: python .github/scripts/test_summary.py results/junit.xml >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-dev
+          path: results/
+          retention-days: 30
+
+  integration-tests:
+    name: 3. Integration tests (test)
+    needs: unit-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: test
+    env:
+      TEST_PROFILE: full
+      WIREMOCK_URL: http://localhost:8089
+      PIPELINE_STAGE: Stage 3 - Integration tests (test)
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/setup-python-project
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: app-image
+          path: ${{ runner.temp }}
+
+      - name: Load the image built in stage 1
+        run: gunzip -c "$RUNNER_TEMP/image.tar.gz" | docker load
 
       - name: Start WireMock
         run: docker compose up -d --wait wiremock
 
-      - name: Build the product's Docker image
-        run: docker compose --profile app build app
-
-      - name: Tests
+      - name: Integration and acceptance tests
         run: >-
-          pytest
+          pytest tests/integration tests/acceptance -m "not live"
           --junitxml=results/junit.xml
           --html=results/report.html --self-contained-html
           --cov --cov-report=term --cov-report=xml:results/coverage.xml
@@ -65,11 +134,10 @@ jobs:
         if: failure()
         run: docker compose logs wiremock
 
-      - name: Save the reports
+      - uses: actions/upload-artifact@v4
         if: always()
-        uses: actions/upload-artifact@v4
         with:
-          name: full-test-reports
+          name: results-test
           path: results/
           retention-days: 30
 
@@ -77,14 +145,95 @@ jobs:
         if: always()
         run: docker compose down
 
-  # Turns the Allure results into a report on GitHub Pages and keeps the last 10, like Jenkins' build history.
-  # Only for main: branches and pull requests keep their reports as downloadable artifacts instead.
+  staging:
+    name: 4. Staging checks (staging)
+    needs: integration-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: staging
+    env:
+      TEST_PROFILE: full
+      LIVE_CHECK: "1"
+      PIPELINE_STAGE: Stage 4 - Staging checks (staging)
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/setup-python-project
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: app-image
+          path: ${{ runner.temp }}
+
+      - name: Load the image built in stage 1
+        run: gunzip -c "$RUNNER_TEMP/image.tar.gz" | docker load
+
+      - name: Live checks against the real reference service
+        run: >-
+          pytest -m live -v
+          --junitxml=results/junit.xml
+          --html=results/report.html --self-contained-html
+          --alluredir=results/allure-results
+
+      - name: Test summary
+        if: always()
+        run: python .github/scripts/test_summary.py results/junit.xml >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-staging
+          path: results/
+          retention-days: 30
+
+  release:
+    name: 5. Release (production)
+    needs: staging
+    # The nightly run checks main is still healthy; releasing is a decision made on a merge or a manual run.
+    if: github.ref == 'refs/heads/main' && github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: production  # its protection rule asks for an approval before this job starts
+      url: ${{ github.server_url }}/${{ github.repository }}/pkgs/container/${{ github.event.repository.name }}
+    permissions:
+      packages: write  # to push to GitHub Container Registry; only this job can
+    concurrency:
+      group: production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: app-image
+          path: ${{ runner.temp }}
+
+      - name: Load the image that passed every stage
+        run: gunzip -c "$RUNNER_TEMP/image.tar.gz" | docker load
+
+      - name: Push it to GitHub Container Registry
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$GITHUB_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          target="ghcr.io/${GITHUB_REPOSITORY,,}"
+          for tag in "sha-${GITHUB_SHA::7}" "run-$GITHUB_RUN_NUMBER" latest; do
+            docker tag "$APP_IMAGE" "$target:$tag"
+            docker push -q "$target:$tag"
+          done
+          {
+            echo "### Released"
+            echo
+            echo "\`docker pull $target:sha-${GITHUB_SHA::7}\` (also tagged \`run-$GITHUB_RUN_NUMBER\` and \`latest\`)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # One Allure report for the whole run, published to GitHub Pages; the last 10 are kept, like Jenkins' build history.
+  # It does not wait for the release approval, and it is published even when a stage fails.
   publish-report:
-    name: Publish the Allure report to GitHub Pages
-    needs: full-tests
+    name: "Report: publish to GitHub Pages"
+    needs: [unit-tests, integration-tests, staging]
     if: >-
-      always() && github.ref == 'refs/heads/main'
-      && (needs.full-tests.result == 'success' || needs.full-tests.result == 'failure')
+      !cancelled() && github.ref == 'refs/heads/main'
+      && (needs.unit-tests.result == 'success' || needs.unit-tests.result == 'failure')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -101,8 +250,16 @@ jobs:
 
       - uses: actions/download-artifact@v4
         with:
-          name: full-test-reports
-          path: results
+          pattern: results-*
+          path: stages
+
+      - name: Combine the stages' results
+        run: |
+          mkdir -p allure-results
+          for stage in stages/*/; do
+            if [ -d "$stage/allure-results" ]; then cp "$stage"/allure-results/* allure-results/; fi
+          done
+          ls stages
 
       - uses: actions/setup-java@v4  # the Allure command line runs on Java
         with:
@@ -134,21 +291,21 @@ jobs:
           pages_url="https://$owner.github.io/${GITHUB_REPOSITORY#*/}"
           echo "PAGES_URL=$pages_url" >> "$GITHUB_ENV"
           # the trend charts continue from the previous runs
-          if [ -d site/history ]; then cp -r site/history results/allure-results/history; fi
-          cat > results/allure-results/executor.json <<EOF
+          if [ -d site/history ]; then cp -r site/history allure-results/history; fi
+          cat > allure-results/executor.json <<EOF
           {"name": "GitHub Actions", "type": "github",
            "url": "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions",
-           "buildOrder": $GITHUB_RUN_NUMBER, "buildName": "Full tests #$GITHUB_RUN_NUMBER",
+           "buildOrder": $GITHUB_RUN_NUMBER, "buildName": "Pipeline #$GITHUB_RUN_NUMBER",
            "buildUrl": "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID",
            "reportUrl": "$pages_url/runs/$GITHUB_RUN_NUMBER/", "reportName": "Allure report"}
           EOF
           {
-            echo "Profile=full (real model, WireMock, Docker image)"
+            echo "Stages=unit (dev), integration (test), staging checks (staging)"
             echo "Branch=$GITHUB_REF_NAME"
             echo "Commit=${GITHUB_SHA::7}"
             echo "Trigger=$GITHUB_EVENT_NAME"
-          } > results/allure-results/environment.properties
-          allure generate results/allure-results --clean -o report --report-name "Full tests #$GITHUB_RUN_NUMBER"
+          } > allure-results/environment.properties
+          allure generate allure-results --clean -o report --report-name "Pipeline #$GITHUB_RUN_NUMBER"
 
       - name: Add it to the site and keep the last ${{ env.KEEP_RUNS }} runs
         run: python3 .github/scripts/publish_report.py site report "$GITHUB_RUN_NUMBER" --keep "$KEEP_RUNS"
@@ -161,7 +318,7 @@ jobs:
           git add -A
           git -c user.name="github-actions[bot]" \
               -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-              commit -q -m "Allure report for Full tests #$GITHUB_RUN_NUMBER ($GITHUB_SHA)"
+              commit -q -m "Allure report for Pipeline #$GITHUB_RUN_NUMBER ($GITHUB_SHA)"
           git push --force origin HEAD:gh-pages
 
       - name: Link to the report
@@ -172,25 +329,3 @@ jobs:
             echo "- This run: $PAGES_URL/runs/$GITHUB_RUN_NUMBER/"
             echo "- The last $KEEP_RUNS runs: $PAGES_URL/"
           } >> "$GITHUB_STEP_SUMMARY"
-
-  live-check:
-    name: Live check of the real reference data service
-    if: github.event_name == 'schedule' || inputs.live_check
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    env:
-      LIVE_CHECK: "1"
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.13"
-          cache: pip
-          cache-dependency-path: pyproject.toml
-
-      - name: Install
-        run: pip install -e ".[dev]"
-
-      - name: Check the real service still matches our mocks
-        run: pytest -m live -v
