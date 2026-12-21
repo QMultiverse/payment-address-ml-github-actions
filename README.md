@@ -125,6 +125,20 @@ Every pipeline run on `main` publishes an [Allure](https://allurereport.org/) re
   (`.github/scripts/publish_report.py`), so old reports do not build up in the repository.
 - Pull requests and other branches do not publish; their reports are downloadable from the run's page.
 
+### Dashboard: trends across runs
+
+**https://qmultiverse.github.io/payment-address-ml-github-actions/dashboard.html**
+
+- Latest figures: last result, pass rate over the last 20 runs, model accuracy against its minimums, coverage and
+  pipeline time.
+- Charts over the last 100 runs: run results, **model accuracy against the agreed minimums**, combined coverage of the
+  unit and integration stages, and time per stage. Each has hover details and a table view, and works in light and
+  dark mode (`?theme=light` or `?theme=dark` to override); selecting a run opens its report.
+- A table of failing tests, and which have passed again since (possibly flaky).
+- Each pipeline run adds one small record to `data/history.json` on the `gh-pages` branch
+  (`.github/scripts/collect_metrics.py`); the page (`.github/scripts/dashboard.html`) draws the charts in the browser,
+  with no libraries.
+
 ## Data and credits
 
 See [NOTICE.md](NOTICE.md).

@@ -1,12 +1,15 @@
 """Adds a new Allure report to the GitHub Pages site and keeps only the most recent runs, like Jenkins' build history.
 
     python .github/scripts/publish_report.py <site folder> <new report folder> <run number> [--keep 10]
+        [--metrics metrics.json --dashboard dashboard.html --keep-history 100]
 
 The site folder (the gh-pages branch) holds:
     index.html      the list of kept runs, newest first, with their results
     runs.json       the same list as data, read and rewritten on every publish
     runs/<number>/  one Allure report per kept run
     history/        Allure's trend data, copied into the next run's results so the charts continue
+    dashboard.html  trends across runs, drawn in the browser from data/history.json
+    data/history.json  one small record per run (from collect_metrics.py), the last 100 runs
 
 Details of the run come from the environment variables GitHub Actions sets (GITHUB_SHA and others).
 """
@@ -40,6 +43,19 @@ def run_details(report: Path, number: int) -> dict[str, Any]:
         if "GITHUB_RUN_ID" in os.environ else "",
         **{name: counts.get(name, 0) for name in ("passed", "failed", "broken", "skipped", "total")},
     }
+
+
+def add_to_history(site: Path, metrics: Path, dashboard: Path, keep: int) -> int:
+    """Add this run's measurements to the dashboard's history, keeping the most recent runs."""
+    record = json.loads(metrics.read_text(encoding="utf-8"))
+    store = site / "data" / "history.json"
+    store.parent.mkdir(exist_ok=True)
+    history = json.loads(store.read_text(encoding="utf-8")) if store.exists() else []
+    history = [run for run in history if run["number"] != record["number"]] + [record]
+    history = sorted(history, key=lambda run: int(run["number"]))[-keep:]
+    store.write_text(json.dumps(history, indent=1) + "\n", encoding="utf-8")
+    shutil.copyfile(dashboard, site / "dashboard.html")
+    return len(history)
 
 
 def publish(site: Path, report: Path, number: int, keep: int) -> list[dict[str, Any]]:
@@ -108,10 +124,12 @@ def index_page(runs: list[dict[str, Any]], keep: int) -> str:
   .passed {{ background: #dafbe1; color: #116329; }}
   .failed {{ background: #ffebe9; color: #a40e26; }}
   .latest {{ font-weight: 600; }}
+  nav {{ margin: .5rem 0 1rem; }}
 </style>
 </head>
 <body>
 <h1>Test reports: payment address country</h1>
+<nav><a href="dashboard.html">Dashboard: trends across runs</a></nav>
 <p>Allure reports from the pipeline on <code>main</code> (unit tests, integration tests with the real model,
 WireMock and the Docker image, and staging checks against the real service): after every merge, every night
 and on request. The last {keep} runs are kept; each report's trend charts reach further back.</p>
@@ -135,7 +153,13 @@ def main() -> None:
     parser.add_argument("report", type=Path)
     parser.add_argument("number", type=int)
     parser.add_argument("--keep", type=int, default=10)
+    parser.add_argument("--metrics", type=Path, help="this run's record from collect_metrics.py")
+    parser.add_argument("--dashboard", type=Path, default=Path(__file__).parent / "dashboard.html")
+    parser.add_argument("--keep-history", type=int, default=100)
     arguments = parser.parse_args()
+    if arguments.metrics:
+        kept = add_to_history(arguments.site, arguments.metrics, arguments.dashboard, arguments.keep_history)
+        print(f"Dashboard history: {kept} runs")
     runs = publish(arguments.site, arguments.report, arguments.number, arguments.keep)
     print(f"Published run {arguments.number}; keeping runs {', '.join(str(run['number']) for run in runs)}")
 
