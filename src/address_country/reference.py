@@ -68,7 +68,7 @@ def download_countries(url: str, timeout: float, retries: int, backoff: float,
                        sleep: Callable[[float], None] = time.sleep) -> dict[str, Country]:
     """Download and check the reference data, retrying temporary problems up to `retries` times."""
     problem = "no attempt made"
-    for attempt in range(retries + 1):
+    for attempt in range(retries):
         if attempt:
             sleep(backoff * 2 ** (attempt - 1))
         try:
