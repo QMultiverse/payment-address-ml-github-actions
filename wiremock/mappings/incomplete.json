@@ -1,0 +1,7 @@
+{
+  "request": {"method": "GET", "urlPath": "/countries/incomplete.json"},
+  "response": {"status": 200, "headers": {"Content-Type": "application/json"},
+               "jsonBody": [{"cca2": "GB", "name": {"common": "United Kingdom"}},
+                            {"cca2": "FR", "name": {"common": "France"}},
+                            {"name": {"common": "A country without a code"}}]}
+}

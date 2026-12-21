@@ -1,0 +1,5 @@
+{
+  "request": {"method": "GET", "urlPath": "/countries/not-json.json"},
+  "response": {"status": 200, "body": "<html>Down for maintenance</html>",
+               "headers": {"Content-Type": "text/html"}}
+}

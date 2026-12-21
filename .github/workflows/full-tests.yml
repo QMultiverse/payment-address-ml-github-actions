@@ -1,0 +1,99 @@
+# The full test profile: the real model, WireMock as the reference service, and the product's Docker image.
+# Runs after every merge to main, every night, and on request.
+name: Full tests
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 2 * * *"  # every night at 02:00 UTC
+  workflow_dispatch:
+    inputs:
+      live_check:
+        description: Also check the real reference data service on the internet
+        type: boolean
+        default: false
+
+concurrency:
+  group: full-tests-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  full-tests:
+    name: Full tests (real model, WireMock, Docker)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TEST_PROFILE: full
+      WIREMOCK_URL: http://localhost:8089
+      APP_IMAGE: address-country:ci
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install
+        run: pip install -e ".[dev]"
+
+      - name: Start WireMock
+        run: docker compose up -d --wait wiremock
+
+      - name: Build the product's Docker image
+        run: docker compose --profile app build app
+
+      - name: Tests
+        run: >-
+          pytest
+          --junitxml=results/junit.xml
+          --html=results/report.html --self-contained-html
+          --cov --cov-report=term --cov-report=xml:results/coverage.xml
+          --durations=10
+
+      - name: Test summary
+        if: always()
+        run: python .github/scripts/test_summary.py results/junit.xml >> "$GITHUB_STEP_SUMMARY"
+
+      - name: WireMock log
+        if: failure()
+        run: docker compose logs wiremock
+
+      - name: Save the reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: full-test-reports
+          path: results/
+          retention-days: 30
+
+      - name: Stop the containers
+        if: always()
+        run: docker compose down
+
+  live-check:
+    name: Live check of the real reference data service
+    if: github.event_name == 'schedule' || inputs.live_check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LIVE_CHECK: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install
+        run: pip install -e ".[dev]"
+
+      - name: Check the real service still matches our mocks
+        run: pytest -m live -v

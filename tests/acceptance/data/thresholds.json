@@ -1,0 +1,5 @@
+{
+  "_comment": "Minimums for the model-quality scenarios. Set a little below the measured results on 2026-12-21; raise them only on purpose.",
+  "generated_addresses": {"overall": 0.98, "every_country": 0.95, "measured_overall": 0.996, "measured_lowest_country": 0.987},
+  "real_style_addresses": {"overall": 0.80, "measured_overall": 0.875}
+}

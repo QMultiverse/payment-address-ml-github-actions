@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "address-country"
+version = "0.1.0"
+description = "Predicts the country of a payment address with a small machine-learning model"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "scikit-learn==1.10.0",
+    "requests==2.32.3",
+    "faker==33.0.0",  # generates the training addresses
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.0.2",
+    "pytest-bdd==9.0.1",
+    "pytest-mock==3.14.0",
+    "responses==0.25.7",
+    "pytest-cov==7.1.0",
+    "pytest-html==4.2.0",
+    "ruff==0.15.18",
+    "mypy==2.1.0",
+    "types-requests",
+]
+
+[project.scripts]
+address-country = "address_country.cli:main"
+address-country-train = "address_country.train:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+strict = true
+bdd_features_base_dir = "tests/acceptance/features"
+# xunit1 keeps the measured model-quality figures (record_property) in junit.xml
+junit_family = "xunit1"
+# a new warning fails the run, so it is looked at rather than ignored
+filterwarnings = ["error"]
+markers = [
+    "unit: one piece of code on its own, everything around it mocked (tests/unit, added automatically)",
+    "integration: pieces working together (tests/integration, added automatically)",
+    "acceptance: the product as its users see it, pytest-bdd (tests/acceptance, added automatically)",
+    "real_model: needs the real trained model, so it runs only in the full profile",
+    "docker: needs Docker (the product's image and WireMock), so it runs only in the full profile",
+    "live: calls the real reference data service on the internet; runs only when LIVE_CHECK=1",
+    "smoke: the quickest, most important acceptance scenarios",
+]
+
+[tool.coverage.run]
+source = ["address_country"]
+branch = true
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["sklearn.*", "joblib.*", "faker.*"]
+ignore_missing_imports = true

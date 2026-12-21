@@ -1,0 +1,4 @@
+{
+  "request": {"method": "GET", "urlPath": "/countries/unavailable.json"},
+  "response": {"status": 503, "body": "Service unavailable"}
+}

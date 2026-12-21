@@ -1,0 +1,99 @@
+# Payment address country: ML testing with GitHub Actions
+
+A small machine-learning product, used to show test automation and CI/CD practice:
+pytest, pytest-bdd, mocking, WireMock, Docker and GitHub Actions.
+
+## The product
+
+`address-country` predicts the country of a payment address and checks it against public
+country reference data.
+
+1. **Predict:** a scikit-learn model reads the words and character patterns in the address
+   (street words, postcode shapes, country names) and returns a country with a confidence score.
+2. **Check:** the country is looked up in reference data downloaded from a web service (the
+   open-source REST Countries data). Temporary problems are retried; if the download fails,
+   the last good copy is used; if there is none, the prediction is still returned, marked
+   *not verified*.
+
+It can be used two ways:
+
+```python
+from address_country import Predictor             # as a library
+```
+```
+address-country --input addresses.csv --output results.csv                 # on the command line
+docker run --rm -v "$PWD:/data" address-country:local --input /data/in.csv --output /data/out.csv
+```
+
+The model is trained only on addresses generated with Faker; no real or personal data is used.
+
+## Tests
+
+| Level | Tool | What it checks |
+|---|---|---|
+| Unit (`tests/unit`) | pytest | One piece of code; the model, the web service and settings are mocked |
+| Integration (`tests/integration`) | pytest | The download against a web service in every failure situation; training and loading the real model |
+| Acceptance (`tests/acceptance`) | pytest-bdd | The product as users see it: predictions, reference-data problems, model quality, the command line and the Docker image |
+
+### Two test profiles
+
+The environment variable `TEST_PROFILE` decides how real the run is.
+
+| | `fast` (default) | `full` |
+|---|---|---|
+| Model | A fake, from `tests/doubles.py` | The real model, trained at the start of the run |
+| Reference service | Mocked in Python with `responses` | WireMock, running in Docker |
+| Docker image | Not used | Built and run on a file |
+| Used by | Every pull request | Every merge to `main`, nightly, on request |
+| Time | Seconds | About a minute |
+
+Tests that only make sense with the real model or Docker are marked `real_model` or `docker`
+and are skipped in the fast profile, with the reason shown.
+
+The `responses` mock is built from the same files as WireMock (`wiremock/mappings`), so the
+fast and full runs serve identical replies: available, fails once then recovers, unavailable,
+timeout, connection reset, not found, not JSON, incomplete data.
+
+### Mocking tools and where they are used
+
+| Tool | Used for |
+|---|---|
+| `pytest-mock` (`mocker`) | Mock model and mock functions, checking how they were called |
+| `monkeypatch` | Environment variables for one test |
+| `responses` | Web replies inside Python, including errors and timeouts |
+| WireMock | A stand-in web service in Docker, including real delays and dropped connections |
+| `FakeModel` | A simple working stand-in for the model |
+
+## Running it
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -e ".[dev]"
+
+pytest                                   # fast profile
+ruff check .
+mypy
+
+# full profile (needs Docker Desktop running)
+docker compose up -d --wait wiremock
+docker compose --profile app build app
+$env:TEST_PROFILE = "full"; pytest
+docker compose down
+```
+
+Reports: add `--junitxml=results/junit.xml --html=results/report.html --self-contained-html --cov`.
+
+## GitHub Actions
+
+| Workflow | When | What |
+|---|---|---|
+| `pull-request.yml` | Every pull request and branch push | Lint, type check, fast profile on Python 3.12 and 3.13, coverage of at least 85%, reports saved |
+| `full-tests.yml` | Merges to `main`, nightly at 02:00 UTC, on request | WireMock started, Docker image built, full profile, reports saved |
+| `full-tests.yml` (live check) | Nightly, or on request | Checks the real reference service still matches the saved copy the mocks use |
+
+Each run shows a summary on its GitHub page, including the measured model accuracy.
+
+## Data and credits
+
+See [NOTICE.md](NOTICE.md).

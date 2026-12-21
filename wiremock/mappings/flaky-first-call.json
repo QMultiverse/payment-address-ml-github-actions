@@ -1,0 +1,5 @@
+{
+  "scenarioName": "flaky", "requiredScenarioState": "Started", "newScenarioState": "Recovered",
+  "request": {"method": "GET", "urlPath": "/countries/flaky.json"},
+  "response": {"status": 503, "body": "Service temporarily unavailable"}
+}

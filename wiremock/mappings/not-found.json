@@ -1,0 +1,4 @@
+{
+  "request": {"method": "GET", "urlPath": "/countries/not-found.json"},
+  "response": {"status": 404, "body": "Not found"}
+}

@@ -1,0 +1,6 @@
+{
+  "scenarioName": "flaky", "requiredScenarioState": "Recovered",
+  "request": {"method": "GET", "urlPath": "/countries/flaky.json"},
+  "response": {"status": 200, "bodyFileName": "countries_snapshot.json",
+               "headers": {"Content-Type": "application/json"}}
+}

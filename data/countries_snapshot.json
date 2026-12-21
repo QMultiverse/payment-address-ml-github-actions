@@ -1,0 +1,3041 @@
+[
+ {
+  "cca2": "AD",
+  "name": {
+   "common": "Andorra",
+   "official": "Principality of Andorra"
+  },
+  "altSpellings": [
+   "AD",
+   "Principality of Andorra",
+   "Principat d'Andorra"
+  ]
+ },
+ {
+  "cca2": "AE",
+  "name": {
+   "common": "United Arab Emirates",
+   "official": "United Arab Emirates"
+  },
+  "altSpellings": [
+   "AE",
+   "UAE",
+   "Emirates"
+  ]
+ },
+ {
+  "cca2": "AF",
+  "name": {
+   "common": "Afghanistan",
+   "official": "Islamic Republic of Afghanistan"
+  },
+  "altSpellings": [
+   "AF",
+   "Afġānistān"
+  ]
+ },
+ {
+  "cca2": "AG",
+  "name": {
+   "common": "Antigua and Barbuda",
+   "official": "Antigua and Barbuda"
+  },
+  "altSpellings": [
+   "AG"
+  ]
+ },
+ {
+  "cca2": "AI",
+  "name": {
+   "common": "Anguilla",
+   "official": "Anguilla"
+  },
+  "altSpellings": [
+   "AI"
+  ]
+ },
+ {
+  "cca2": "AL",
+  "name": {
+   "common": "Albania",
+   "official": "Republic of Albania"
+  },
+  "altSpellings": [
+   "AL",
+   "Shqipëri",
+   "Shqipëria",
+   "Shqipnia"
+  ]
+ },
+ {
+  "cca2": "AM",
+  "name": {
+   "common": "Armenia",
+   "official": "Republic of Armenia"
+  },
+  "altSpellings": [
+   "AM",
+   "Hayastan",
+   "Republic of Armenia",
+   "Հայաստանի Հանրապետություն"
+  ]
+ },
+ {
+  "cca2": "AO",
+  "name": {
+   "common": "Angola",
+   "official": "Republic of Angola"
+  },
+  "altSpellings": [
+   "AO",
+   "República de Angola",
+   "ʁɛpublika de an'ɡɔla"
+  ]
+ },
+ {
+  "cca2": "AQ",
+  "name": {
+   "common": "Antarctica",
+   "official": "Antarctica"
+  },
+  "altSpellings": [
+   "AQ"
+  ]
+ },
+ {
+  "cca2": "AR",
+  "name": {
+   "common": "Argentina",
+   "official": "Argentine Republic"
+  },
+  "altSpellings": [
+   "AR",
+   "Argentine Republic",
+   "República Argentina"
+  ]
+ },
+ {
+  "cca2": "AS",
+  "name": {
+   "common": "American Samoa",
+   "official": "American Samoa"
+  },
+  "altSpellings": [
+   "AS",
+   "Amerika Sāmoa",
+   "Amelika Sāmoa",
+   "Sāmoa Amelika"
+  ]
+ },
+ {
+  "cca2": "AT",
+  "name": {
+   "common": "Austria",
+   "official": "Republic of Austria"
+  },
+  "altSpellings": [
+   "AT",
+   "Osterreich",
+   "Oesterreich"
+  ]
+ },
+ {
+  "cca2": "AU",
+  "name": {
+   "common": "Australia",
+   "official": "Commonwealth of Australia"
+  },
+  "altSpellings": [
+   "AU"
+  ]
+ },
+ {
+  "cca2": "AW",
+  "name": {
+   "common": "Aruba",
+   "official": "Aruba"
+  },
+  "altSpellings": [
+   "AW"
+  ]
+ },
+ {
+  "cca2": "AX",
+  "name": {
+   "common": "Åland Islands",
+   "official": "Åland Islands"
+  },
+  "altSpellings": [
+   "AX",
+   "Aaland",
+   "Aland",
+   "Ahvenanmaa"
+  ]
+ },
+ {
+  "cca2": "AZ",
+  "name": {
+   "common": "Azerbaijan",
+   "official": "Republic of Azerbaijan"
+  },
+  "altSpellings": [
+   "AZ",
+   "Republic of Azerbaijan",
+   "Azərbaycan Respublikası"
+  ]
+ },
+ {
+  "cca2": "BA",
+  "name": {
+   "common": "Bosnia and Herzegovina",
+   "official": "Bosnia and Herzegovina"
+  },
+  "altSpellings": [
+   "BA",
+   "Bosnia-Herzegovina",
+   "Босна и Херцеговина"
+  ]
+ },
+ {
+  "cca2": "BB",
+  "name": {
+   "common": "Barbados",
+   "official": "Barbados"
+  },
+  "altSpellings": [
+   "BB"
+  ]
+ },
+ {
+  "cca2": "BD",
+  "name": {
+   "common": "Bangladesh",
+   "official": "People's Republic of Bangladesh"
+  },
+  "altSpellings": [
+   "BD",
+   "People's Republic of Bangladesh",
+   "Gônôprôjatôntri Bangladesh"
+  ]
+ },
+ {
+  "cca2": "BE",
+  "name": {
+   "common": "Belgium",
+   "official": "Kingdom of Belgium"
+  },
+  "altSpellings": [
+   "BE",
+   "België",
+   "Belgie",
+   "Belgien",
+   "Belgique",
+   "Kingdom of Belgium",
+   "Koninkrijk België",
+   "Royaume de Belgique",
+   "Königreich Belgien"
+  ]
+ },
+ {
+  "cca2": "BF",
+  "name": {
+   "common": "Burkina Faso",
+   "official": "Burkina Faso"
+  },
+  "altSpellings": [
+   "BF"
+  ]
+ },
+ {
+  "cca2": "BG",
+  "name": {
+   "common": "Bulgaria",
+   "official": "Republic of Bulgaria"
+  },
+  "altSpellings": [
+   "BG",
+   "Republic of Bulgaria",
+   "Република България"
+  ]
+ },
+ {
+  "cca2": "BH",
+  "name": {
+   "common": "Bahrain",
+   "official": "Kingdom of Bahrain"
+  },
+  "altSpellings": [
+   "BH",
+   "Kingdom of Bahrain",
+   "Mamlakat al-Baḥrayn"
+  ]
+ },
+ {
+  "cca2": "BI",
+  "name": {
+   "common": "Burundi",
+   "official": "Republic of Burundi"
+  },
+  "altSpellings": [
+   "BI",
+   "Republic of Burundi",
+   "Republika y'Uburundi",
+   "République du Burundi"
+  ]
+ },
+ {
+  "cca2": "BJ",
+  "name": {
+   "common": "Benin",
+   "official": "Republic of Benin"
+  },
+  "altSpellings": [
+   "BJ",
+   "Republic of Benin",
+   "République du Bénin"
+  ]
+ },
+ {
+  "cca2": "BL",
+  "name": {
+   "common": "Saint Barthélemy",
+   "official": "Collectivity of Saint Barthélemy"
+  },
+  "altSpellings": [
+   "BL",
+   "St. Barthelemy",
+   "Collectivity of Saint Barthélemy",
+   "Collectivité de Saint-Barthélemy"
+  ]
+ },
+ {
+  "cca2": "BM",
+  "name": {
+   "common": "Bermuda",
+   "official": "Bermuda"
+  },
+  "altSpellings": [
+   "BM",
+   "The Islands of Bermuda",
+   "The Bermudas",
+   "Somers Isles"
+  ]
+ },
+ {
+  "cca2": "BN",
+  "name": {
+   "common": "Brunei",
+   "official": "Nation of Brunei, Abode of Peace"
+  },
+  "altSpellings": [
+   "BN",
+   "Brunei Darussalam",
+   "Nation of Brunei",
+   "the Abode of Peace"
+  ]
+ },
+ {
+  "cca2": "BO",
+  "name": {
+   "common": "Bolivia",
+   "official": "Plurinational State of Bolivia"
+  },
+  "altSpellings": [
+   "BO",
+   "Buliwya",
+   "Wuliwya",
+   "Bolivia, Plurinational State of",
+   "Plurinational State of Bolivia",
+   "Estado Plurinacional de Bolivia",
+   "Buliwya Mamallaqta",
+   "Wuliwya Suyu",
+   "Tetã Volívia"
+  ]
+ },
+ {
+  "cca2": "BQ",
+  "name": {
+   "common": "Caribbean Netherlands",
+   "official": "Bonaire, Sint Eustatius and Saba"
+  },
+  "altSpellings": [
+   "BES islands"
+  ]
+ },
+ {
+  "cca2": "BR",
+  "name": {
+   "common": "Brazil",
+   "official": "Federative Republic of Brazil"
+  },
+  "altSpellings": [
+   "BR",
+   "Brasil",
+   "Federative Republic of Brazil",
+   "República Federativa do Brasil"
+  ]
+ },
+ {
+  "cca2": "BS",
+  "name": {
+   "common": "Bahamas",
+   "official": "Commonwealth of the Bahamas"
+  },
+  "altSpellings": [
+   "BS",
+   "Commonwealth of the Bahamas"
+  ]
+ },
+ {
+  "cca2": "BT",
+  "name": {
+   "common": "Bhutan",
+   "official": "Kingdom of Bhutan"
+  },
+  "altSpellings": [
+   "BT",
+   "Kingdom of Bhutan"
+  ]
+ },
+ {
+  "cca2": "BV",
+  "name": {
+   "common": "Bouvet Island",
+   "official": "Bouvet Island"
+  },
+  "altSpellings": [
+   "BV",
+   "Bouvetøya",
+   "Bouvet-øya"
+  ]
+ },
+ {
+  "cca2": "BW",
+  "name": {
+   "common": "Botswana",
+   "official": "Republic of Botswana"
+  },
+  "altSpellings": [
+   "BW",
+   "Republic of Botswana",
+   "Lefatshe la Botswana"
+  ]
+ },
+ {
+  "cca2": "BY",
+  "name": {
+   "common": "Belarus",
+   "official": "Republic of Belarus"
+  },
+  "altSpellings": [
+   "BY",
+   "Bielaruś",
+   "Republic of Belarus",
+   "Белоруссия",
+   "Республика Белоруссия"
+  ]
+ },
+ {
+  "cca2": "BZ",
+  "name": {
+   "common": "Belize",
+   "official": "Belize"
+  },
+  "altSpellings": [
+   "BZ"
+  ]
+ },
+ {
+  "cca2": "CA",
+  "name": {
+   "common": "Canada",
+   "official": "Canada"
+  },
+  "altSpellings": [
+   "CA"
+  ]
+ },
+ {
+  "cca2": "CC",
+  "name": {
+   "common": "Cocos (Keeling) Islands",
+   "official": "Territory of the Cocos (Keeling) Islands"
+  },
+  "altSpellings": [
+   "CC",
+   "Keeling Islands",
+   "Cocos Islands"
+  ]
+ },
+ {
+  "cca2": "CD",
+  "name": {
+   "common": "DR Congo",
+   "official": "Democratic Republic of the Congo"
+  },
+  "altSpellings": [
+   "CD",
+   "DR Congo",
+   "Congo-Kinshasa",
+   "Congo, the Democratic Republic of the",
+   "DRC"
+  ]
+ },
+ {
+  "cca2": "CF",
+  "name": {
+   "common": "Central African Republic",
+   "official": "Central African Republic"
+  },
+  "altSpellings": [
+   "CF",
+   "Central African Republic",
+   "République centrafricaine"
+  ]
+ },
+ {
+  "cca2": "CG",
+  "name": {
+   "common": "Republic of the Congo",
+   "official": "Republic of the Congo"
+  },
+  "altSpellings": [
+   "CG",
+   "Congo",
+   "Congo-Brazzaville"
+  ]
+ },
+ {
+  "cca2": "CH",
+  "name": {
+   "common": "Switzerland",
+   "official": "Swiss Confederation"
+  },
+  "altSpellings": [
+   "CH",
+   "Swiss Confederation",
+   "Schweiz",
+   "Suisse",
+   "Svizzera",
+   "Svizra"
+  ]
+ },
+ {
+  "cca2": "CI",
+  "name": {
+   "common": "Ivory Coast",
+   "official": "Republic of Côte d'Ivoire"
+  },
+  "altSpellings": [
+   "CI",
+   "Côte d'Ivoire",
+   "Ivory Coast",
+   "Republic of Côte d'Ivoire",
+   "République de Côte d'Ivoire"
+  ]
+ },
+ {
+  "cca2": "CK",
+  "name": {
+   "common": "Cook Islands",
+   "official": "Cook Islands"
+  },
+  "altSpellings": [
+   "CK",
+   "Kūki 'Āirani"
+  ]
+ },
+ {
+  "cca2": "CL",
+  "name": {
+   "common": "Chile",
+   "official": "Republic of Chile"
+  },
+  "altSpellings": [
+   "CL",
+   "Republic of Chile",
+   "República de Chile"
+  ]
+ },
+ {
+  "cca2": "CM",
+  "name": {
+   "common": "Cameroon",
+   "official": "Republic of Cameroon"
+  },
+  "altSpellings": [
+   "CM",
+   "Republic of Cameroon",
+   "République du Cameroun"
+  ]
+ },
+ {
+  "cca2": "CN",
+  "name": {
+   "common": "China",
+   "official": "People's Republic of China"
+  },
+  "altSpellings": [
+   "CN",
+   "Zhōngguó",
+   "Zhongguo",
+   "Zhonghua",
+   "People's Republic of China",
+   "中华人民共和国",
+   "Zhōnghuá Rénmín Gònghéguó"
+  ]
+ },
+ {
+  "cca2": "CO",
+  "name": {
+   "common": "Colombia",
+   "official": "Republic of Colombia"
+  },
+  "altSpellings": [
+   "CO",
+   "Republic of Colombia",
+   "República de Colombia"
+  ]
+ },
+ {
+  "cca2": "CR",
+  "name": {
+   "common": "Costa Rica",
+   "official": "Republic of Costa Rica"
+  },
+  "altSpellings": [
+   "CR",
+   "Republic of Costa Rica",
+   "República de Costa Rica"
+  ]
+ },
+ {
+  "cca2": "CU",
+  "name": {
+   "common": "Cuba",
+   "official": "Republic of Cuba"
+  },
+  "altSpellings": [
+   "CU",
+   "Republic of Cuba",
+   "República de Cuba"
+  ]
+ },
+ {
+  "cca2": "CV",
+  "name": {
+   "common": "Cape Verde",
+   "official": "Republic of Cabo Verde"
+  },
+  "altSpellings": [
+   "CV",
+   "Republic of Cabo Verde",
+   "República de Cabo Verde"
+  ]
+ },
+ {
+  "cca2": "CW",
+  "name": {
+   "common": "Curaçao",
+   "official": "Country of Curaçao"
+  },
+  "altSpellings": [
+   "CW",
+   "Curacao",
+   "Kòrsou",
+   "Country of Curaçao",
+   "Land Curaçao",
+   "Pais Kòrsou"
+  ]
+ },
+ {
+  "cca2": "CX",
+  "name": {
+   "common": "Christmas Island",
+   "official": "Territory of Christmas Island"
+  },
+  "altSpellings": [
+   "CX",
+   "Territory of Christmas Island"
+  ]
+ },
+ {
+  "cca2": "CY",
+  "name": {
+   "common": "Cyprus",
+   "official": "Republic of Cyprus"
+  },
+  "altSpellings": [
+   "CY",
+   "Kýpros",
+   "Kıbrıs",
+   "Republic of Cyprus",
+   "Κυπριακή Δημοκρατία",
+   "Kıbrıs Cumhuriyeti"
+  ]
+ },
+ {
+  "cca2": "CZ",
+  "name": {
+   "common": "Czechia",
+   "official": "Czech Republic"
+  },
+  "altSpellings": [
+   "CZ",
+   "Česká republika",
+   "Česko"
+  ]
+ },
+ {
+  "cca2": "DE",
+  "name": {
+   "common": "Germany",
+   "official": "Federal Republic of Germany"
+  },
+  "altSpellings": [
+   "DE",
+   "Federal Republic of Germany",
+   "Bundesrepublik Deutschland"
+  ]
+ },
+ {
+  "cca2": "DJ",
+  "name": {
+   "common": "Djibouti",
+   "official": "Republic of Djibouti"
+  },
+  "altSpellings": [
+   "DJ",
+   "Jabuuti",
+   "Gabuuti",
+   "Republic of Djibouti",
+   "République de Djibouti",
+   "Gabuutih Ummuuno",
+   "Jamhuuriyadda Jabuuti"
+  ]
+ },
+ {
+  "cca2": "DK",
+  "name": {
+   "common": "Denmark",
+   "official": "Kingdom of Denmark"
+  },
+  "altSpellings": [
+   "DK",
+   "Danmark",
+   "Kingdom of Denmark",
+   "Kongeriget Danmark"
+  ]
+ },
+ {
+  "cca2": "DM",
+  "name": {
+   "common": "Dominica",
+   "official": "Commonwealth of Dominica"
+  },
+  "altSpellings": [
+   "DM",
+   "Dominique",
+   "Wai‘tu kubuli",
+   "Commonwealth of Dominica"
+  ]
+ },
+ {
+  "cca2": "DO",
+  "name": {
+   "common": "Dominican Republic",
+   "official": "Dominican Republic"
+  },
+  "altSpellings": [
+   "DO"
+  ]
+ },
+ {
+  "cca2": "DZ",
+  "name": {
+   "common": "Algeria",
+   "official": "People's Democratic Republic of Algeria"
+  },
+  "altSpellings": [
+   "DZ",
+   "Dzayer",
+   "Algérie"
+  ]
+ },
+ {
+  "cca2": "EC",
+  "name": {
+   "common": "Ecuador",
+   "official": "Republic of Ecuador"
+  },
+  "altSpellings": [
+   "EC",
+   "Republic of Ecuador",
+   "República del Ecuador"
+  ]
+ },
+ {
+  "cca2": "EE",
+  "name": {
+   "common": "Estonia",
+   "official": "Republic of Estonia"
+  },
+  "altSpellings": [
+   "EE",
+   "Eesti",
+   "Republic of Estonia",
+   "Eesti Vabariik"
+  ]
+ },
+ {
+  "cca2": "EG",
+  "name": {
+   "common": "Egypt",
+   "official": "Arab Republic of Egypt"
+  },
+  "altSpellings": [
+   "EG",
+   "Arab Republic of Egypt"
+  ]
+ },
+ {
+  "cca2": "EH",
+  "name": {
+   "common": "Western Sahara",
+   "official": "Sahrawi Arab Democratic Republic"
+  },
+  "altSpellings": [
+   "EH",
+   "Taneẓroft Tutrimt"
+  ]
+ },
+ {
+  "cca2": "ER",
+  "name": {
+   "common": "Eritrea",
+   "official": "State of Eritrea"
+  },
+  "altSpellings": [
+   "ER",
+   "State of Eritrea",
+   "ሃገረ ኤርትራ",
+   "Dawlat Iritriyá",
+   "ʾErtrā",
+   "Iritriyā"
+  ]
+ },
+ {
+  "cca2": "ES",
+  "name": {
+   "common": "Spain",
+   "official": "Kingdom of Spain"
+  },
+  "altSpellings": [
+   "ES",
+   "Kingdom of Spain",
+   "Reino de España"
+  ]
+ },
+ {
+  "cca2": "ET",
+  "name": {
+   "common": "Ethiopia",
+   "official": "Federal Democratic Republic of Ethiopia"
+  },
+  "altSpellings": [
+   "ET",
+   "ʾĪtyōṗṗyā",
+   "Federal Democratic Republic of Ethiopia",
+   "የኢትዮጵያ ፌዴራላዊ ዲሞክራሲያዊ ሪፐብሊክ"
+  ]
+ },
+ {
+  "cca2": "FI",
+  "name": {
+   "common": "Finland",
+   "official": "Republic of Finland"
+  },
+  "altSpellings": [
+   "FI",
+   "Suomi",
+   "Republic of Finland",
+   "Suomen tasavalta",
+   "Republiken Finland"
+  ]
+ },
+ {
+  "cca2": "FJ",
+  "name": {
+   "common": "Fiji",
+   "official": "Republic of Fiji"
+  },
+  "altSpellings": [
+   "FJ",
+   "Viti",
+   "Republic of Fiji",
+   "Matanitu ko Viti",
+   "Fijī Gaṇarājya"
+  ]
+ },
+ {
+  "cca2": "FK",
+  "name": {
+   "common": "Falkland Islands",
+   "official": "Falkland Islands"
+  },
+  "altSpellings": [
+   "FK",
+   "Islas Malvinas",
+   "Falkland Islands (Malvinas)"
+  ]
+ },
+ {
+  "cca2": "FM",
+  "name": {
+   "common": "Micronesia",
+   "official": "Federated States of Micronesia"
+  },
+  "altSpellings": [
+   "FM",
+   "Federated States of Micronesia",
+   "Micronesia, Federated States of"
+  ]
+ },
+ {
+  "cca2": "FO",
+  "name": {
+   "common": "Faroe Islands",
+   "official": "Faroe Islands"
+  },
+  "altSpellings": [
+   "FO",
+   "Føroyar",
+   "Færøerne"
+  ]
+ },
+ {
+  "cca2": "FR",
+  "name": {
+   "common": "France",
+   "official": "French Republic"
+  },
+  "altSpellings": [
+   "FR",
+   "French Republic",
+   "République française"
+  ]
+ },
+ {
+  "cca2": "GA",
+  "name": {
+   "common": "Gabon",
+   "official": "Gabonese Republic"
+  },
+  "altSpellings": [
+   "GA",
+   "Gabonese Republic",
+   "République Gabonaise"
+  ]
+ },
+ {
+  "cca2": "GB",
+  "name": {
+   "common": "United Kingdom",
+   "official": "United Kingdom of Great Britain and Northern Ireland"
+  },
+  "altSpellings": [
+   "GB",
+   "UK",
+   "Great Britain"
+  ]
+ },
+ {
+  "cca2": "GD",
+  "name": {
+   "common": "Grenada",
+   "official": "Grenada"
+  },
+  "altSpellings": [
+   "GD"
+  ]
+ },
+ {
+  "cca2": "GE",
+  "name": {
+   "common": "Georgia",
+   "official": "Georgia"
+  },
+  "altSpellings": [
+   "GE",
+   "Sakartvelo"
+  ]
+ },
+ {
+  "cca2": "GF",
+  "name": {
+   "common": "French Guiana",
+   "official": "Guiana"
+  },
+  "altSpellings": [
+   "GF",
+   "Guiana",
+   "Guyane"
+  ]
+ },
+ {
+  "cca2": "GG",
+  "name": {
+   "common": "Guernsey",
+   "official": "Bailiwick of Guernsey"
+  },
+  "altSpellings": [
+   "GG",
+   "Bailiwick of Guernsey",
+   "Bailliage de Guernesey"
+  ]
+ },
+ {
+  "cca2": "GH",
+  "name": {
+   "common": "Ghana",
+   "official": "Republic of Ghana"
+  },
+  "altSpellings": [
+   "GH"
+  ]
+ },
+ {
+  "cca2": "GI",
+  "name": {
+   "common": "Gibraltar",
+   "official": "Gibraltar"
+  },
+  "altSpellings": [
+   "GI"
+  ]
+ },
+ {
+  "cca2": "GL",
+  "name": {
+   "common": "Greenland",
+   "official": "Greenland"
+  },
+  "altSpellings": [
+   "GL",
+   "Grønland"
+  ]
+ },
+ {
+  "cca2": "GM",
+  "name": {
+   "common": "Gambia",
+   "official": "Republic of the Gambia"
+  },
+  "altSpellings": [
+   "GM",
+   "Republic of the Gambia"
+  ]
+ },
+ {
+  "cca2": "GN",
+  "name": {
+   "common": "Guinea",
+   "official": "Republic of Guinea"
+  },
+  "altSpellings": [
+   "GN",
+   "Republic of Guinea",
+   "République de Guinée"
+  ]
+ },
+ {
+  "cca2": "GP",
+  "name": {
+   "common": "Guadeloupe",
+   "official": "Guadeloupe"
+  },
+  "altSpellings": [
+   "GP",
+   "Gwadloup"
+  ]
+ },
+ {
+  "cca2": "GQ",
+  "name": {
+   "common": "Equatorial Guinea",
+   "official": "Republic of Equatorial Guinea"
+  },
+  "altSpellings": [
+   "GQ",
+   "Republic of Equatorial Guinea",
+   "República de Guinea Ecuatorial",
+   "République de Guinée équatoriale",
+   "República da Guiné Equatorial"
+  ]
+ },
+ {
+  "cca2": "GR",
+  "name": {
+   "common": "Greece",
+   "official": "Hellenic Republic"
+  },
+  "altSpellings": [
+   "GR",
+   "Elláda",
+   "Hellenic Republic",
+   "Ελληνική Δημοκρατία"
+  ]
+ },
+ {
+  "cca2": "GS",
+  "name": {
+   "common": "South Georgia",
+   "official": "South Georgia and the South Sandwich Islands"
+  },
+  "altSpellings": [
+   "GS",
+   "South Georgia and the South Sandwich Islands"
+  ]
+ },
+ {
+  "cca2": "GT",
+  "name": {
+   "common": "Guatemala",
+   "official": "Republic of Guatemala"
+  },
+  "altSpellings": [
+   "GT"
+  ]
+ },
+ {
+  "cca2": "GU",
+  "name": {
+   "common": "Guam",
+   "official": "Guam"
+  },
+  "altSpellings": [
+   "GU",
+   "Guåhån"
+  ]
+ },
+ {
+  "cca2": "GW",
+  "name": {
+   "common": "Guinea-Bissau",
+   "official": "Republic of Guinea-Bissau"
+  },
+  "altSpellings": [
+   "GW",
+   "Republic of Guinea-Bissau",
+   "República da Guiné-Bissau"
+  ]
+ },
+ {
+  "cca2": "GY",
+  "name": {
+   "common": "Guyana",
+   "official": "Co-operative Republic of Guyana"
+  },
+  "altSpellings": [
+   "GY",
+   "Co-operative Republic of Guyana"
+  ]
+ },
+ {
+  "cca2": "HK",
+  "name": {
+   "common": "Hong Kong",
+   "official": "Hong Kong Special Administrative Region of the People's Republic of China"
+  },
+  "altSpellings": [
+   "HK"
+  ]
+ },
+ {
+  "cca2": "HM",
+  "name": {
+   "common": "Heard Island and McDonald Islands",
+   "official": "Heard Island and McDonald Islands"
+  },
+  "altSpellings": [
+   "HM",
+   "Heard Island and McDonald Islands"
+  ]
+ },
+ {
+  "cca2": "HN",
+  "name": {
+   "common": "Honduras",
+   "official": "Republic of Honduras"
+  },
+  "altSpellings": [
+   "HN",
+   "Republic of Honduras",
+   "República de Honduras"
+  ]
+ },
+ {
+  "cca2": "HR",
+  "name": {
+   "common": "Croatia",
+   "official": "Republic of Croatia"
+  },
+  "altSpellings": [
+   "HR",
+   "Hrvatska",
+   "Republic of Croatia",
+   "Republika Hrvatska"
+  ]
+ },
+ {
+  "cca2": "HT",
+  "name": {
+   "common": "Haiti",
+   "official": "Republic of Haiti"
+  },
+  "altSpellings": [
+   "HT",
+   "Republic of Haiti",
+   "République d'Haïti",
+   "Repiblik Ayiti"
+  ]
+ },
+ {
+  "cca2": "HU",
+  "name": {
+   "common": "Hungary",
+   "official": "Hungary"
+  },
+  "altSpellings": [
+   "HU"
+  ]
+ },
+ {
+  "cca2": "ID",
+  "name": {
+   "common": "Indonesia",
+   "official": "Republic of Indonesia"
+  },
+  "altSpellings": [
+   "ID",
+   "Republic of Indonesia",
+   "Republik Indonesia"
+  ]
+ },
+ {
+  "cca2": "IE",
+  "name": {
+   "common": "Ireland",
+   "official": "Republic of Ireland"
+  },
+  "altSpellings": [
+   "IE",
+   "Éire",
+   "Republic of Ireland",
+   "Poblacht na hÉireann"
+  ]
+ },
+ {
+  "cca2": "IL",
+  "name": {
+   "common": "Israel",
+   "official": "State of Israel"
+  },
+  "altSpellings": [
+   "IL",
+   "State of Israel",
+   "Medīnat Yisrā'el"
+  ]
+ },
+ {
+  "cca2": "IM",
+  "name": {
+   "common": "Isle of Man",
+   "official": "Isle of Man"
+  },
+  "altSpellings": [
+   "IM",
+   "Ellan Vannin",
+   "Mann",
+   "Mannin"
+  ]
+ },
+ {
+  "cca2": "IN",
+  "name": {
+   "common": "India",
+   "official": "Republic of India"
+  },
+  "altSpellings": [
+   "IN",
+   "Bhārat",
+   "Republic of India",
+   "Bharat Ganrajya",
+   "இந்தியா"
+  ]
+ },
+ {
+  "cca2": "IO",
+  "name": {
+   "common": "British Indian Ocean Territory",
+   "official": "British Indian Ocean Territory"
+  },
+  "altSpellings": [
+   "IO"
+  ]
+ },
+ {
+  "cca2": "IQ",
+  "name": {
+   "common": "Iraq",
+   "official": "Republic of Iraq"
+  },
+  "altSpellings": [
+   "IQ",
+   "Republic of Iraq",
+   "Jumhūriyyat al-‘Irāq"
+  ]
+ },
+ {
+  "cca2": "IR",
+  "name": {
+   "common": "Iran",
+   "official": "Islamic Republic of Iran"
+  },
+  "altSpellings": [
+   "IR",
+   "Islamic Republic of Iran",
+   "Iran, Islamic Republic of",
+   "Jomhuri-ye Eslāmi-ye Irān"
+  ]
+ },
+ {
+  "cca2": "IS",
+  "name": {
+   "common": "Iceland",
+   "official": "Iceland"
+  },
+  "altSpellings": [
+   "IS",
+   "Island",
+   "Republic of Iceland",
+   "Lýðveldið Ísland"
+  ]
+ },
+ {
+  "cca2": "IT",
+  "name": {
+   "common": "Italy",
+   "official": "Italian Republic"
+  },
+  "altSpellings": [
+   "IT",
+   "Italian Republic",
+   "Repubblica italiana"
+  ]
+ },
+ {
+  "cca2": "JE",
+  "name": {
+   "common": "Jersey",
+   "official": "Bailiwick of Jersey"
+  },
+  "altSpellings": [
+   "JE",
+   "Bailiwick of Jersey",
+   "Bailliage de Jersey",
+   "Bailliage dé Jèrri"
+  ]
+ },
+ {
+  "cca2": "JM",
+  "name": {
+   "common": "Jamaica",
+   "official": "Jamaica"
+  },
+  "altSpellings": [
+   "JM"
+  ]
+ },
+ {
+  "cca2": "JO",
+  "name": {
+   "common": "Jordan",
+   "official": "Hashemite Kingdom of Jordan"
+  },
+  "altSpellings": [
+   "JO",
+   "Hashemite Kingdom of Jordan",
+   "al-Mamlakah al-Urdunīyah al-Hāshimīyah"
+  ]
+ },
+ {
+  "cca2": "JP",
+  "name": {
+   "common": "Japan",
+   "official": "Japan"
+  },
+  "altSpellings": [
+   "JP",
+   "Nippon",
+   "Nihon"
+  ]
+ },
+ {
+  "cca2": "KE",
+  "name": {
+   "common": "Kenya",
+   "official": "Republic of Kenya"
+  },
+  "altSpellings": [
+   "KE",
+   "Republic of Kenya",
+   "Jamhuri ya Kenya"
+  ]
+ },
+ {
+  "cca2": "KG",
+  "name": {
+   "common": "Kyrgyzstan",
+   "official": "Kyrgyz Republic"
+  },
+  "altSpellings": [
+   "KG",
+   "Киргизия",
+   "Kyrgyz Republic",
+   "Кыргыз Республикасы",
+   "Kyrgyz Respublikasy"
+  ]
+ },
+ {
+  "cca2": "KH",
+  "name": {
+   "common": "Cambodia",
+   "official": "Kingdom of Cambodia"
+  },
+  "altSpellings": [
+   "KH",
+   "Kingdom of Cambodia"
+  ]
+ },
+ {
+  "cca2": "KI",
+  "name": {
+   "common": "Kiribati",
+   "official": "Independent and Sovereign Republic of Kiribati"
+  },
+  "altSpellings": [
+   "KI",
+   "Republic of Kiribati",
+   "Ribaberiki Kiribati"
+  ]
+ },
+ {
+  "cca2": "KM",
+  "name": {
+   "common": "Comoros",
+   "official": "Union of the Comoros"
+  },
+  "altSpellings": [
+   "KM",
+   "Union of the Comoros",
+   "Union des Comores",
+   "Udzima wa Komori",
+   "al-Ittiḥād al-Qumurī"
+  ]
+ },
+ {
+  "cca2": "KN",
+  "name": {
+   "common": "Saint Kitts and Nevis",
+   "official": "Federation of Saint Christopher and Nevis"
+  },
+  "altSpellings": [
+   "KN",
+   "Federation of Saint Christopher and Nevis"
+  ]
+ },
+ {
+  "cca2": "KP",
+  "name": {
+   "common": "North Korea",
+   "official": "Democratic People's Republic of Korea"
+  },
+  "altSpellings": [
+   "KP",
+   "Democratic People's Republic of Korea",
+   "DPRK",
+   "조선민주주의인민공화국",
+   "Chosŏn Minjujuŭi Inmin Konghwaguk",
+   "Korea, Democratic People's Republic of",
+   "북한",
+   "북조선"
+  ]
+ },
+ {
+  "cca2": "KR",
+  "name": {
+   "common": "South Korea",
+   "official": "Republic of Korea"
+  },
+  "altSpellings": [
+   "KR",
+   "Korea, Republic of",
+   "Republic of Korea",
+   "남한",
+   "남조선"
+  ]
+ },
+ {
+  "cca2": "KW",
+  "name": {
+   "common": "Kuwait",
+   "official": "State of Kuwait"
+  },
+  "altSpellings": [
+   "KW",
+   "State of Kuwait",
+   "Dawlat al-Kuwait"
+  ]
+ },
+ {
+  "cca2": "KY",
+  "name": {
+   "common": "Cayman Islands",
+   "official": "Cayman Islands"
+  },
+  "altSpellings": [
+   "KY"
+  ]
+ },
+ {
+  "cca2": "KZ",
+  "name": {
+   "common": "Kazakhstan",
+   "official": "Republic of Kazakhstan"
+  },
+  "altSpellings": [
+   "KZ",
+   "Qazaqstan",
+   "Казахстан",
+   "Republic of Kazakhstan",
+   "Қазақстан Республикасы",
+   "Qazaqstan Respublïkası",
+   "Республика Казахстан",
+   "Respublika Kazakhstan"
+  ]
+ },
+ {
+  "cca2": "LA",
+  "name": {
+   "common": "Laos",
+   "official": "Lao People's Democratic Republic"
+  },
+  "altSpellings": [
+   "LA",
+   "Lao",
+   "Lao People's Democratic Republic",
+   "Sathalanalat Paxathipatai Paxaxon Lao"
+  ]
+ },
+ {
+  "cca2": "LB",
+  "name": {
+   "common": "Lebanon",
+   "official": "Lebanese Republic"
+  },
+  "altSpellings": [
+   "LB",
+   "Lebanese Republic",
+   "Al-Jumhūrīyah Al-Libnānīyah"
+  ]
+ },
+ {
+  "cca2": "LC",
+  "name": {
+   "common": "Saint Lucia",
+   "official": "Saint Lucia"
+  },
+  "altSpellings": [
+   "LC"
+  ]
+ },
+ {
+  "cca2": "LI",
+  "name": {
+   "common": "Liechtenstein",
+   "official": "Principality of Liechtenstein"
+  },
+  "altSpellings": [
+   "LI",
+   "Principality of Liechtenstein",
+   "Fürstentum Liechtenstein"
+  ]
+ },
+ {
+  "cca2": "LK",
+  "name": {
+   "common": "Sri Lanka",
+   "official": "Democratic Socialist Republic of Sri Lanka"
+  },
+  "altSpellings": [
+   "LK",
+   "ilaṅkai",
+   "Democratic Socialist Republic of Sri Lanka"
+  ]
+ },
+ {
+  "cca2": "LR",
+  "name": {
+   "common": "Liberia",
+   "official": "Republic of Liberia"
+  },
+  "altSpellings": [
+   "LR",
+   "Republic of Liberia"
+  ]
+ },
+ {
+  "cca2": "LS",
+  "name": {
+   "common": "Lesotho",
+   "official": "Kingdom of Lesotho"
+  },
+  "altSpellings": [
+   "LS",
+   "Kingdom of Lesotho",
+   "Muso oa Lesotho"
+  ]
+ },
+ {
+  "cca2": "LT",
+  "name": {
+   "common": "Lithuania",
+   "official": "Republic of Lithuania"
+  },
+  "altSpellings": [
+   "LT",
+   "Republic of Lithuania",
+   "Lietuvos Respublika"
+  ]
+ },
+ {
+  "cca2": "LU",
+  "name": {
+   "common": "Luxembourg",
+   "official": "Grand Duchy of Luxembourg"
+  },
+  "altSpellings": [
+   "LU",
+   "Grand Duchy of Luxembourg",
+   "Grand-Duché de Luxembourg",
+   "Großherzogtum Luxemburg",
+   "Groussherzogtum Lëtzebuerg"
+  ]
+ },
+ {
+  "cca2": "LV",
+  "name": {
+   "common": "Latvia",
+   "official": "Republic of Latvia"
+  },
+  "altSpellings": [
+   "LV",
+   "Republic of Latvia",
+   "Latvijas Republika"
+  ]
+ },
+ {
+  "cca2": "LY",
+  "name": {
+   "common": "Libya",
+   "official": "State of Libya"
+  },
+  "altSpellings": [
+   "LY",
+   "State of Libya",
+   "Dawlat Libya"
+  ]
+ },
+ {
+  "cca2": "MA",
+  "name": {
+   "common": "Morocco",
+   "official": "Kingdom of Morocco"
+  },
+  "altSpellings": [
+   "MA",
+   "Kingdom of Morocco",
+   "Al-Mamlakah al-Maġribiyah"
+  ]
+ },
+ {
+  "cca2": "MC",
+  "name": {
+   "common": "Monaco",
+   "official": "Principality of Monaco"
+  },
+  "altSpellings": [
+   "MC",
+   "Principality of Monaco",
+   "Principauté de Monaco"
+  ]
+ },
+ {
+  "cca2": "MD",
+  "name": {
+   "common": "Moldova",
+   "official": "Republic of Moldova"
+  },
+  "altSpellings": [
+   "MD",
+   "Moldova, Republic of",
+   "Republic of Moldova",
+   "Republica Moldova"
+  ]
+ },
+ {
+  "cca2": "ME",
+  "name": {
+   "common": "Montenegro",
+   "official": "Montenegro"
+  },
+  "altSpellings": [
+   "ME",
+   "Crna Gora"
+  ]
+ },
+ {
+  "cca2": "MF",
+  "name": {
+   "common": "Saint Martin",
+   "official": "Saint Martin"
+  },
+  "altSpellings": [
+   "MF",
+   "Collectivity of Saint Martin",
+   "Collectivité de Saint-Martin",
+   "Saint Martin (French part)"
+  ]
+ },
+ {
+  "cca2": "MG",
+  "name": {
+   "common": "Madagascar",
+   "official": "Republic of Madagascar"
+  },
+  "altSpellings": [
+   "MG",
+   "Republic of Madagascar",
+   "Repoblikan'i Madagasikara",
+   "République de Madagascar"
+  ]
+ },
+ {
+  "cca2": "MH",
+  "name": {
+   "common": "Marshall Islands",
+   "official": "Republic of the Marshall Islands"
+  },
+  "altSpellings": [
+   "MH",
+   "Republic of the Marshall Islands",
+   "Aolepān Aorōkin M̧ajeļ"
+  ]
+ },
+ {
+  "cca2": "MK",
+  "name": {
+   "common": "North Macedonia",
+   "official": "Republic of North Macedonia"
+  },
+  "altSpellings": [
+   "MK",
+   "The former Yugoslav Republic of Macedonia",
+   "Republic of North Macedonia",
+   "Macedonia, The Former Yugoslav Republic of",
+   "Република Северна Македонија"
+  ]
+ },
+ {
+  "cca2": "ML",
+  "name": {
+   "common": "Mali",
+   "official": "Republic of Mali"
+  },
+  "altSpellings": [
+   "ML",
+   "Republic of Mali",
+   "République du Mali"
+  ]
+ },
+ {
+  "cca2": "MM",
+  "name": {
+   "common": "Myanmar",
+   "official": "Republic of the Union of Myanmar"
+  },
+  "altSpellings": [
+   "MM",
+   "Burma",
+   "Republic of the Union of Myanmar",
+   "Pyidaunzu Thanmăda Myăma Nainngandaw"
+  ]
+ },
+ {
+  "cca2": "MN",
+  "name": {
+   "common": "Mongolia",
+   "official": "Mongolia"
+  },
+  "altSpellings": [
+   "MN"
+  ]
+ },
+ {
+  "cca2": "MO",
+  "name": {
+   "common": "Macau",
+   "official": "Macao Special Administrative Region of the People's Republic of China"
+  },
+  "altSpellings": [
+   "MO",
+   "澳门",
+   "Macao",
+   "Macao Special Administrative Region of the People's Republic of China",
+   "中華人民共和國澳門特別行政區",
+   "Região Administrativa Especial de Macau da República Popular da China"
+  ]
+ },
+ {
+  "cca2": "MP",
+  "name": {
+   "common": "Northern Mariana Islands",
+   "official": "Commonwealth of the Northern Mariana Islands"
+  },
+  "altSpellings": [
+   "MP",
+   "Commonwealth of the Northern Mariana Islands",
+   "Sankattan Siha Na Islas Mariånas"
+  ]
+ },
+ {
+  "cca2": "MQ",
+  "name": {
+   "common": "Martinique",
+   "official": "Martinique"
+  },
+  "altSpellings": [
+   "MQ"
+  ]
+ },
+ {
+  "cca2": "MR",
+  "name": {
+   "common": "Mauritania",
+   "official": "Islamic Republic of Mauritania"
+  },
+  "altSpellings": [
+   "MR",
+   "Islamic Republic of Mauritania",
+   "al-Jumhūriyyah al-ʾIslāmiyyah al-Mūrītāniyyah"
+  ]
+ },
+ {
+  "cca2": "MS",
+  "name": {
+   "common": "Montserrat",
+   "official": "Montserrat"
+  },
+  "altSpellings": [
+   "MS"
+  ]
+ },
+ {
+  "cca2": "MT",
+  "name": {
+   "common": "Malta",
+   "official": "Republic of Malta"
+  },
+  "altSpellings": [
+   "MT",
+   "Republic of Malta",
+   "Repubblika ta' Malta"
+  ]
+ },
+ {
+  "cca2": "MU",
+  "name": {
+   "common": "Mauritius",
+   "official": "Republic of Mauritius"
+  },
+  "altSpellings": [
+   "MU",
+   "Republic of Mauritius",
+   "République de Maurice"
+  ]
+ },
+ {
+  "cca2": "MV",
+  "name": {
+   "common": "Maldives",
+   "official": "Republic of the Maldives"
+  },
+  "altSpellings": [
+   "MV",
+   "Maldive Islands",
+   "Republic of the Maldives",
+   "Dhivehi Raajjeyge Jumhooriyya"
+  ]
+ },
+ {
+  "cca2": "MW",
+  "name": {
+   "common": "Malawi",
+   "official": "Republic of Malawi"
+  },
+  "altSpellings": [
+   "MW",
+   "Republic of Malawi"
+  ]
+ },
+ {
+  "cca2": "MX",
+  "name": {
+   "common": "Mexico",
+   "official": "United Mexican States"
+  },
+  "altSpellings": [
+   "MX",
+   "Mexicanos",
+   "United Mexican States",
+   "Estados Unidos Mexicanos"
+  ]
+ },
+ {
+  "cca2": "MY",
+  "name": {
+   "common": "Malaysia",
+   "official": "Malaysia"
+  },
+  "altSpellings": [
+   "MY"
+  ]
+ },
+ {
+  "cca2": "MZ",
+  "name": {
+   "common": "Mozambique",
+   "official": "Republic of Mozambique"
+  },
+  "altSpellings": [
+   "MZ",
+   "Republic of Mozambique",
+   "República de Moçambique"
+  ]
+ },
+ {
+  "cca2": "NA",
+  "name": {
+   "common": "Namibia",
+   "official": "Republic of Namibia"
+  },
+  "altSpellings": [
+   "NA",
+   "Namibië",
+   "Republic of Namibia"
+  ]
+ },
+ {
+  "cca2": "NC",
+  "name": {
+   "common": "New Caledonia",
+   "official": "New Caledonia"
+  },
+  "altSpellings": [
+   "NC"
+  ]
+ },
+ {
+  "cca2": "NE",
+  "name": {
+   "common": "Niger",
+   "official": "Republic of Niger"
+  },
+  "altSpellings": [
+   "NE",
+   "Nijar"
+  ]
+ },
+ {
+  "cca2": "NF",
+  "name": {
+   "common": "Norfolk Island",
+   "official": "Territory of Norfolk Island"
+  },
+  "altSpellings": [
+   "NF",
+   "Territory of Norfolk Island",
+   "Teratri of Norf'k Ailen"
+  ]
+ },
+ {
+  "cca2": "NG",
+  "name": {
+   "common": "Nigeria",
+   "official": "Federal Republic of Nigeria"
+  },
+  "altSpellings": [
+   "NG",
+   "Nijeriya",
+   "Naíjíríà",
+   "Federal Republic of Nigeria"
+  ]
+ },
+ {
+  "cca2": "NI",
+  "name": {
+   "common": "Nicaragua",
+   "official": "Republic of Nicaragua"
+  },
+  "altSpellings": [
+   "NI",
+   "Republic of Nicaragua",
+   "República de Nicaragua"
+  ]
+ },
+ {
+  "cca2": "NL",
+  "name": {
+   "common": "Netherlands",
+   "official": "Kingdom of the Netherlands"
+  },
+  "altSpellings": [
+   "NL",
+   "Holland",
+   "Nederland",
+   "The Netherlands"
+  ]
+ },
+ {
+  "cca2": "NO",
+  "name": {
+   "common": "Norway",
+   "official": "Kingdom of Norway"
+  },
+  "altSpellings": [
+   "NO",
+   "Norge",
+   "Noreg",
+   "Kingdom of Norway",
+   "Kongeriket Norge",
+   "Kongeriket Noreg"
+  ]
+ },
+ {
+  "cca2": "NP",
+  "name": {
+   "common": "Nepal",
+   "official": "Federal Democratic Republic of Nepal"
+  },
+  "altSpellings": [
+   "NP",
+   "Federal Democratic Republic of Nepal",
+   "Loktāntrik Ganatantra Nepāl"
+  ]
+ },
+ {
+  "cca2": "NR",
+  "name": {
+   "common": "Nauru",
+   "official": "Republic of Nauru"
+  },
+  "altSpellings": [
+   "NR",
+   "Naoero",
+   "Pleasant Island",
+   "Republic of Nauru",
+   "Ripublik Naoero"
+  ]
+ },
+ {
+  "cca2": "NU",
+  "name": {
+   "common": "Niue",
+   "official": "Niue"
+  },
+  "altSpellings": [
+   "NU"
+  ]
+ },
+ {
+  "cca2": "NZ",
+  "name": {
+   "common": "New Zealand",
+   "official": "New Zealand"
+  },
+  "altSpellings": [
+   "NZ",
+   "Aotearoa"
+  ]
+ },
+ {
+  "cca2": "OM",
+  "name": {
+   "common": "Oman",
+   "official": "Sultanate of Oman"
+  },
+  "altSpellings": [
+   "OM",
+   "Sultanate of Oman",
+   "Salṭanat ʻUmān"
+  ]
+ },
+ {
+  "cca2": "PA",
+  "name": {
+   "common": "Panama",
+   "official": "Republic of Panama"
+  },
+  "altSpellings": [
+   "PA",
+   "Republic of Panama",
+   "República de Panamá"
+  ]
+ },
+ {
+  "cca2": "PE",
+  "name": {
+   "common": "Peru",
+   "official": "Republic of Peru"
+  },
+  "altSpellings": [
+   "PE",
+   "Republic of Peru",
+   "República del Perú"
+  ]
+ },
+ {
+  "cca2": "PF",
+  "name": {
+   "common": "French Polynesia",
+   "official": "French Polynesia"
+  },
+  "altSpellings": [
+   "PF",
+   "Polynésie française",
+   "French Polynesia",
+   "Pōrīnetia Farāni"
+  ]
+ },
+ {
+  "cca2": "PG",
+  "name": {
+   "common": "Papua New Guinea",
+   "official": "Independent State of Papua New Guinea"
+  },
+  "altSpellings": [
+   "PG",
+   "Independent State of Papua New Guinea",
+   "Independen Stet bilong Papua Niugini"
+  ]
+ },
+ {
+  "cca2": "PH",
+  "name": {
+   "common": "Philippines",
+   "official": "Republic of the Philippines"
+  },
+  "altSpellings": [
+   "PH",
+   "Republic of the Philippines",
+   "Repúblika ng Pilipinas"
+  ]
+ },
+ {
+  "cca2": "PK",
+  "name": {
+   "common": "Pakistan",
+   "official": "Islamic Republic of Pakistan"
+  },
+  "altSpellings": [
+   "PK",
+   "Pākistān",
+   "Islamic Republic of Pakistan",
+   "Islāmī Jumhūriya'eh Pākistān"
+  ]
+ },
+ {
+  "cca2": "PL",
+  "name": {
+   "common": "Poland",
+   "official": "Republic of Poland"
+  },
+  "altSpellings": [
+   "PL",
+   "Republic of Poland",
+   "Rzeczpospolita Polska"
+  ]
+ },
+ {
+  "cca2": "PM",
+  "name": {
+   "common": "Saint Pierre and Miquelon",
+   "official": "Saint Pierre and Miquelon"
+  },
+  "altSpellings": [
+   "PM",
+   "Collectivité territoriale de Saint-Pierre-et-Miquelon"
+  ]
+ },
+ {
+  "cca2": "PN",
+  "name": {
+   "common": "Pitcairn Islands",
+   "official": "Pitcairn Group of Islands"
+  },
+  "altSpellings": [
+   "PN",
+   "Pitcairn",
+   "Pitcairn Henderson Ducie and Oeno Islands"
+  ]
+ },
+ {
+  "cca2": "PR",
+  "name": {
+   "common": "Puerto Rico",
+   "official": "Commonwealth of Puerto Rico"
+  },
+  "altSpellings": [
+   "PR",
+   "Commonwealth of Puerto Rico",
+   "Estado Libre Asociado de Puerto Rico"
+  ]
+ },
+ {
+  "cca2": "PS",
+  "name": {
+   "common": "Palestine",
+   "official": "State of Palestine"
+  },
+  "altSpellings": [
+   "PS",
+   "Palestine, State of",
+   "State of Palestine",
+   "Dawlat Filasṭin"
+  ]
+ },
+ {
+  "cca2": "PT",
+  "name": {
+   "common": "Portugal",
+   "official": "Portuguese Republic"
+  },
+  "altSpellings": [
+   "PT",
+   "Portuguesa",
+   "Portuguese Republic",
+   "República Portuguesa"
+  ]
+ },
+ {
+  "cca2": "PW",
+  "name": {
+   "common": "Palau",
+   "official": "Republic of Palau"
+  },
+  "altSpellings": [
+   "PW",
+   "Republic of Palau",
+   "Beluu er a Belau"
+  ]
+ },
+ {
+  "cca2": "PY",
+  "name": {
+   "common": "Paraguay",
+   "official": "Republic of Paraguay"
+  },
+  "altSpellings": [
+   "PY",
+   "Republic of Paraguay",
+   "República del Paraguay",
+   "Tetã Paraguái"
+  ]
+ },
+ {
+  "cca2": "QA",
+  "name": {
+   "common": "Qatar",
+   "official": "State of Qatar"
+  },
+  "altSpellings": [
+   "QA",
+   "State of Qatar",
+   "Dawlat Qaṭar"
+  ]
+ },
+ {
+  "cca2": "RE",
+  "name": {
+   "common": "Réunion",
+   "official": "Réunion Island"
+  },
+  "altSpellings": [
+   "RE",
+   "Reunion"
+  ]
+ },
+ {
+  "cca2": "RO",
+  "name": {
+   "common": "Romania",
+   "official": "Romania"
+  },
+  "altSpellings": [
+   "RO",
+   "Rumania",
+   "Roumania",
+   "România"
+  ]
+ },
+ {
+  "cca2": "RS",
+  "name": {
+   "common": "Serbia",
+   "official": "Republic of Serbia"
+  },
+  "altSpellings": [
+   "RS",
+   "Srbija",
+   "Republic of Serbia",
+   "Република Србија",
+   "Republika Srbija"
+  ]
+ },
+ {
+  "cca2": "RU",
+  "name": {
+   "common": "Russia",
+   "official": "Russian Federation"
+  },
+  "altSpellings": [
+   "RU",
+   "Russian Federation",
+   "Российская Федерация"
+  ]
+ },
+ {
+  "cca2": "RW",
+  "name": {
+   "common": "Rwanda",
+   "official": "Republic of Rwanda"
+  },
+  "altSpellings": [
+   "RW",
+   "Republic of Rwanda",
+   "Repubulika y'u Rwanda",
+   "République du Rwanda"
+  ]
+ },
+ {
+  "cca2": "SA",
+  "name": {
+   "common": "Saudi Arabia",
+   "official": "Kingdom of Saudi Arabia"
+  },
+  "altSpellings": [
+   "Saudi",
+   "SA",
+   "Kingdom of Saudi Arabia",
+   "Al-Mamlakah al-‘Arabiyyah as-Su‘ūdiyyah"
+  ]
+ },
+ {
+  "cca2": "SB",
+  "name": {
+   "common": "Solomon Islands",
+   "official": "Solomon Islands"
+  },
+  "altSpellings": [
+   "SB"
+  ]
+ },
+ {
+  "cca2": "SC",
+  "name": {
+   "common": "Seychelles",
+   "official": "Republic of Seychelles"
+  },
+  "altSpellings": [
+   "SC",
+   "Republic of Seychelles",
+   "Repiblik Sesel",
+   "République des Seychelles"
+  ]
+ },
+ {
+  "cca2": "SD",
+  "name": {
+   "common": "Sudan",
+   "official": "Republic of the Sudan"
+  },
+  "altSpellings": [
+   "SD",
+   "Republic of the Sudan",
+   "Jumhūrīyat as-Sūdān"
+  ]
+ },
+ {
+  "cca2": "SE",
+  "name": {
+   "common": "Sweden",
+   "official": "Kingdom of Sweden"
+  },
+  "altSpellings": [
+   "SE",
+   "Kingdom of Sweden",
+   "Konungariket Sverige"
+  ]
+ },
+ {
+  "cca2": "SG",
+  "name": {
+   "common": "Singapore",
+   "official": "Republic of Singapore"
+  },
+  "altSpellings": [
+   "SG",
+   "Singapura",
+   "Republik Singapura",
+   "新加坡共和国"
+  ]
+ },
+ {
+  "cca2": "SH",
+  "name": {
+   "common": "Saint Helena, Ascension and Tristan da Cunha",
+   "official": "Saint Helena, Ascension and Tristan da Cunha"
+  },
+  "altSpellings": [
+   "Saint Helena",
+   "St. Helena, Ascension and Tristan da Cunha"
+  ]
+ },
+ {
+  "cca2": "SI",
+  "name": {
+   "common": "Slovenia",
+   "official": "Republic of Slovenia"
+  },
+  "altSpellings": [
+   "SI",
+   "Republic of Slovenia",
+   "Republika Slovenija"
+  ]
+ },
+ {
+  "cca2": "SJ",
+  "name": {
+   "common": "Svalbard and Jan Mayen",
+   "official": "Svalbard og Jan Mayen"
+  },
+  "altSpellings": [
+   "SJ",
+   "Svalbard and Jan Mayen Islands"
+  ]
+ },
+ {
+  "cca2": "SK",
+  "name": {
+   "common": "Slovakia",
+   "official": "Slovak Republic"
+  },
+  "altSpellings": [
+   "SK",
+   "Slovak Republic",
+   "Slovenská republika"
+  ]
+ },
+ {
+  "cca2": "SL",
+  "name": {
+   "common": "Sierra Leone",
+   "official": "Republic of Sierra Leone"
+  },
+  "altSpellings": [
+   "SL",
+   "Republic of Sierra Leone"
+  ]
+ },
+ {
+  "cca2": "SM",
+  "name": {
+   "common": "San Marino",
+   "official": "Republic of San Marino"
+  },
+  "altSpellings": [
+   "SM",
+   "Republic of San Marino",
+   "Repubblica di San Marino"
+  ]
+ },
+ {
+  "cca2": "SN",
+  "name": {
+   "common": "Senegal",
+   "official": "Republic of Senegal"
+  },
+  "altSpellings": [
+   "SN",
+   "Republic of Senegal",
+   "République du Sénégal"
+  ]
+ },
+ {
+  "cca2": "SO",
+  "name": {
+   "common": "Somalia",
+   "official": "Federal Republic of Somalia"
+  },
+  "altSpellings": [
+   "SO",
+   "aṣ-Ṣūmāl",
+   "Federal Republic of Somalia",
+   "Jamhuuriyadda Federaalka Soomaaliya",
+   "Jumhūriyyat aṣ-Ṣūmāl al-Fiderāliyya"
+  ]
+ },
+ {
+  "cca2": "SR",
+  "name": {
+   "common": "Suriname",
+   "official": "Republic of Suriname"
+  },
+  "altSpellings": [
+   "SR",
+   "Sarnam",
+   "Sranangron",
+   "Republic of Suriname",
+   "Republiek Suriname"
+  ]
+ },
+ {
+  "cca2": "SS",
+  "name": {
+   "common": "South Sudan",
+   "official": "Republic of South Sudan"
+  },
+  "altSpellings": [
+   "SS"
+  ]
+ },
+ {
+  "cca2": "ST",
+  "name": {
+   "common": "São Tomé and Príncipe",
+   "official": "Democratic Republic of São Tomé and Príncipe"
+  },
+  "altSpellings": [
+   "ST",
+   "Democratic Republic of São Tomé and Príncipe",
+   "Sao Tome and Principe",
+   "República Democrática de São Tomé e Príncipe"
+  ]
+ },
+ {
+  "cca2": "SV",
+  "name": {
+   "common": "El Salvador",
+   "official": "Republic of El Salvador"
+  },
+  "altSpellings": [
+   "SV",
+   "Republic of El Salvador",
+   "República de El Salvador"
+  ]
+ },
+ {
+  "cca2": "SX",
+  "name": {
+   "common": "Sint Maarten",
+   "official": "Sint Maarten"
+  },
+  "altSpellings": [
+   "SX",
+   "Sint Maarten (Dutch part)"
+  ]
+ },
+ {
+  "cca2": "SY",
+  "name": {
+   "common": "Syria",
+   "official": "Syrian Arab Republic"
+  },
+  "altSpellings": [
+   "SY",
+   "Syrian Arab Republic",
+   "Al-Jumhūrīyah Al-ʻArabīyah As-Sūrīyah"
+  ]
+ },
+ {
+  "cca2": "SZ",
+  "name": {
+   "common": "Eswatini",
+   "official": "Kingdom of Eswatini"
+  },
+  "altSpellings": [
+   "SZ",
+   "Swaziland",
+   "weSwatini",
+   "Swatini",
+   "Ngwane",
+   "Kingdom of Eswatini",
+   "Umbuso weSwatini"
+  ]
+ },
+ {
+  "cca2": "TC",
+  "name": {
+   "common": "Turks and Caicos Islands",
+   "official": "Turks and Caicos Islands"
+  },
+  "altSpellings": [
+   "TC"
+  ]
+ },
+ {
+  "cca2": "TD",
+  "name": {
+   "common": "Chad",
+   "official": "Republic of Chad"
+  },
+  "altSpellings": [
+   "TD",
+   "Tchad",
+   "Republic of Chad",
+   "République du Tchad"
+  ]
+ },
+ {
+  "cca2": "TF",
+  "name": {
+   "common": "French Southern and Antarctic Lands",
+   "official": "Territory of the French Southern and Antarctic Lands"
+  },
+  "altSpellings": [
+   "TF",
+   "French Southern Territories"
+  ]
+ },
+ {
+  "cca2": "TG",
+  "name": {
+   "common": "Togo",
+   "official": "Togolese Republic"
+  },
+  "altSpellings": [
+   "TG",
+   "Togolese",
+   "Togolese Republic",
+   "République Togolaise"
+  ]
+ },
+ {
+  "cca2": "TH",
+  "name": {
+   "common": "Thailand",
+   "official": "Kingdom of Thailand"
+  },
+  "altSpellings": [
+   "TH",
+   "Prathet",
+   "Thai",
+   "Kingdom of Thailand",
+   "ราชอาณาจักรไทย",
+   "Ratcha Anachak Thai"
+  ]
+ },
+ {
+  "cca2": "TJ",
+  "name": {
+   "common": "Tajikistan",
+   "official": "Republic of Tajikistan"
+  },
+  "altSpellings": [
+   "TJ",
+   "Toçikiston",
+   "Republic of Tajikistan",
+   "Ҷумҳурии Тоҷикистон",
+   "Çumhuriyi Toçikiston"
+  ]
+ },
+ {
+  "cca2": "TK",
+  "name": {
+   "common": "Tokelau",
+   "official": "Tokelau"
+  },
+  "altSpellings": [
+   "TK"
+  ]
+ },
+ {
+  "cca2": "TL",
+  "name": {
+   "common": "Timor-Leste",
+   "official": "Democratic Republic of Timor-Leste"
+  },
+  "altSpellings": [
+   "TL",
+   "East Timor",
+   "Democratic Republic of Timor-Leste",
+   "República Democrática de Timor-Leste",
+   "Repúblika Demokrátika Timór-Leste",
+   "Timór Lorosa'e",
+   "Timor Lorosae"
+  ]
+ },
+ {
+  "cca2": "TM",
+  "name": {
+   "common": "Turkmenistan",
+   "official": "Turkmenistan"
+  },
+  "altSpellings": [
+   "TM"
+  ]
+ },
+ {
+  "cca2": "TN",
+  "name": {
+   "common": "Tunisia",
+   "official": "Tunisian Republic"
+  },
+  "altSpellings": [
+   "TN",
+   "Republic of Tunisia",
+   "al-Jumhūriyyah at-Tūnisiyyah"
+  ]
+ },
+ {
+  "cca2": "TO",
+  "name": {
+   "common": "Tonga",
+   "official": "Kingdom of Tonga"
+  },
+  "altSpellings": [
+   "TO"
+  ]
+ },
+ {
+  "cca2": "TR",
+  "name": {
+   "common": "Turkey",
+   "official": "Republic of Turkey"
+  },
+  "altSpellings": [
+   "TR",
+   "Turkiye",
+   "Republic of Turkey",
+   "Türkiye Cumhuriyeti"
+  ]
+ },
+ {
+  "cca2": "TT",
+  "name": {
+   "common": "Trinidad and Tobago",
+   "official": "Republic of Trinidad and Tobago"
+  },
+  "altSpellings": [
+   "TT",
+   "Republic of Trinidad and Tobago"
+  ]
+ },
+ {
+  "cca2": "TV",
+  "name": {
+   "common": "Tuvalu",
+   "official": "Tuvalu"
+  },
+  "altSpellings": [
+   "TV"
+  ]
+ },
+ {
+  "cca2": "TW",
+  "name": {
+   "common": "Taiwan",
+   "official": "Republic of China (Taiwan)"
+  },
+  "altSpellings": [
+   "TW",
+   "Táiwān",
+   "Republic of China",
+   "中華民國",
+   "Zhōnghuá Mínguó",
+   "Chinese Taipei"
+  ]
+ },
+ {
+  "cca2": "TZ",
+  "name": {
+   "common": "Tanzania",
+   "official": "United Republic of Tanzania"
+  },
+  "altSpellings": [
+   "TZ",
+   "Tanzania, United Republic of",
+   "United Republic of Tanzania",
+   "Jamhuri ya Muungano wa Tanzania"
+  ]
+ },
+ {
+  "cca2": "UA",
+  "name": {
+   "common": "Ukraine",
+   "official": "Ukraine"
+  },
+  "altSpellings": [
+   "UA",
+   "Ukrayina"
+  ]
+ },
+ {
+  "cca2": "UG",
+  "name": {
+   "common": "Uganda",
+   "official": "Republic of Uganda"
+  },
+  "altSpellings": [
+   "UG",
+   "Republic of Uganda",
+   "Jamhuri ya Uganda"
+  ]
+ },
+ {
+  "cca2": "UM",
+  "name": {
+   "common": "United States Minor Outlying Islands",
+   "official": "United States Minor Outlying Islands"
+  },
+  "altSpellings": [
+   "UM"
+  ]
+ },
+ {
+  "cca2": "US",
+  "name": {
+   "common": "United States",
+   "official": "United States of America"
+  },
+  "altSpellings": [
+   "US",
+   "USA",
+   "United States of America"
+  ]
+ },
+ {
+  "cca2": "UY",
+  "name": {
+   "common": "Uruguay",
+   "official": "Oriental Republic of Uruguay"
+  },
+  "altSpellings": [
+   "UY",
+   "Oriental Republic of Uruguay",
+   "República Oriental del Uruguay"
+  ]
+ },
+ {
+  "cca2": "UZ",
+  "name": {
+   "common": "Uzbekistan",
+   "official": "Republic of Uzbekistan"
+  },
+  "altSpellings": [
+   "UZ",
+   "Republic of Uzbekistan",
+   "O‘zbekiston Respublikasi",
+   "Ўзбекистон Республикаси"
+  ]
+ },
+ {
+  "cca2": "VA",
+  "name": {
+   "common": "Vatican City",
+   "official": "Vatican City State"
+  },
+  "altSpellings": [
+   "VA",
+   "Holy See (Vatican City State)",
+   "Vatican City State",
+   "Stato della Città del Vaticano"
+  ]
+ },
+ {
+  "cca2": "VC",
+  "name": {
+   "common": "Saint Vincent and the Grenadines",
+   "official": "Saint Vincent and the Grenadines"
+  },
+  "altSpellings": [
+   "VC"
+  ]
+ },
+ {
+  "cca2": "VE",
+  "name": {
+   "common": "Venezuela",
+   "official": "Bolivarian Republic of Venezuela"
+  },
+  "altSpellings": [
+   "VE",
+   "Bolivarian Republic of Venezuela",
+   "Venezuela, Bolivarian Republic of",
+   "República Bolivariana de Venezuela"
+  ]
+ },
+ {
+  "cca2": "VG",
+  "name": {
+   "common": "British Virgin Islands",
+   "official": "Virgin Islands"
+  },
+  "altSpellings": [
+   "VG",
+   "Virgin Islands, British"
+  ]
+ },
+ {
+  "cca2": "VI",
+  "name": {
+   "common": "United States Virgin Islands",
+   "official": "Virgin Islands of the United States"
+  },
+  "altSpellings": [
+   "VI",
+   "Virgin Islands, U.S."
+  ]
+ },
+ {
+  "cca2": "VN",
+  "name": {
+   "common": "Vietnam",
+   "official": "Socialist Republic of Vietnam"
+  },
+  "altSpellings": [
+   "VN",
+   "Socialist Republic of Vietnam",
+   "Cộng hòa Xã hội chủ nghĩa Việt Nam",
+   "Viet Nam"
+  ]
+ },
+ {
+  "cca2": "VU",
+  "name": {
+   "common": "Vanuatu",
+   "official": "Republic of Vanuatu"
+  },
+  "altSpellings": [
+   "VU",
+   "Republic of Vanuatu",
+   "Ripablik blong Vanuatu",
+   "République de Vanuatu"
+  ]
+ },
+ {
+  "cca2": "WF",
+  "name": {
+   "common": "Wallis and Futuna",
+   "official": "Territory of the Wallis and Futuna Islands"
+  },
+  "altSpellings": [
+   "WF",
+   "Territory of the Wallis and Futuna Islands",
+   "Territoire des îles Wallis et Futuna"
+  ]
+ },
+ {
+  "cca2": "WS",
+  "name": {
+   "common": "Samoa",
+   "official": "Independent State of Samoa"
+  },
+  "altSpellings": [
+   "WS",
+   "Independent State of Samoa",
+   "Malo Saʻoloto Tutoʻatasi o Sāmoa"
+  ]
+ },
+ {
+  "cca2": "XK",
+  "name": {
+   "common": "Kosovo",
+   "official": "Republic of Kosovo"
+  },
+  "altSpellings": [
+   "XK",
+   "Република Косово"
+  ]
+ },
+ {
+  "cca2": "YE",
+  "name": {
+   "common": "Yemen",
+   "official": "Republic of Yemen"
+  },
+  "altSpellings": [
+   "YE",
+   "Yemeni Republic",
+   "al-Jumhūriyyah al-Yamaniyyah"
+  ]
+ },
+ {
+  "cca2": "YT",
+  "name": {
+   "common": "Mayotte",
+   "official": "Department of Mayotte"
+  },
+  "altSpellings": [
+   "YT",
+   "Department of Mayotte",
+   "Département de Mayotte"
+  ]
+ },
+ {
+  "cca2": "ZA",
+  "name": {
+   "common": "South Africa",
+   "official": "Republic of South Africa"
+  },
+  "altSpellings": [
+   "ZA",
+   "RSA",
+   "Suid-Afrika",
+   "Republic of South Africa"
+  ]
+ },
+ {
+  "cca2": "ZM",
+  "name": {
+   "common": "Zambia",
+   "official": "Republic of Zambia"
+  },
+  "altSpellings": [
+   "ZM",
+   "Republic of Zambia"
+  ]
+ },
+ {
+  "cca2": "ZW",
+  "name": {
+   "common": "Zimbabwe",
+   "official": "Republic of Zimbabwe"
+  },
+  "altSpellings": [
+   "ZW",
+   "Republic of Zimbabwe"
+  ]
+ }
+]

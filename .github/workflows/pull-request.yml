@@ -1,0 +1,66 @@
+# Fast feedback for every pull request: lint, type checks and the fast test profile.
+# The model is a fake and the reference service is mocked in Python, so no Docker is needed.
+name: Pull request checks
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+
+# A newer push to the same branch cancels the run that is now out of date.
+concurrency:
+  group: pull-request-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  fast-tests:
+    name: Fast tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13"]
+    env:
+      TEST_PROFILE: fast
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install
+        run: pip install -e ".[dev]"
+
+      - name: Lint
+        run: ruff check --output-format=github .
+
+      - name: Type check
+        run: mypy
+
+      - name: Tests (model and reference service mocked)
+        run: >-
+          pytest
+          --junitxml=results/junit.xml
+          --html=results/report.html --self-contained-html
+          --cov --cov-report=term --cov-report=xml:results/coverage.xml
+          --cov-fail-under=85
+
+      - name: Test summary
+        if: always()
+        run: python .github/scripts/test_summary.py results/junit.xml >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Save the reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fast-test-reports-python-${{ matrix.python }}
+          path: results/
+          retention-days: 14
