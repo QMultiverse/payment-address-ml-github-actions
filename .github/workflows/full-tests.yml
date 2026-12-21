@@ -7,7 +7,8 @@
 #   4. Staging           environment staging:    the live checks: the image against the real reference service
 #   5. Release           environment production: waits for approval, then pushes the image to GitHub Container
 #                                                Registry (not on the nightly run)
-#   Report               one Allure report covering every stage, published to GitHub Pages (last 10 runs kept)
+#   Report               one Allure report covering every stage, published to GitHub Pages (last 10 runs kept),
+#                        and this run's measurements added to the dashboard's history (last 100 runs)
 #
 # Pull requests have their own, faster checks (pull-request.yml).
 # The file keeps its first name (full-tests.yml) so that run numbers, published reports and trend history continue.
@@ -67,6 +68,7 @@ jobs:
     env:
       TEST_PROFILE: fast
       PIPELINE_STAGE: Stage 2 - Unit tests (dev)
+      COVERAGE_FILE: results/coverage.dat  # kept with the results, so the report job can combine the stages
     steps:
       - uses: actions/checkout@v4
 
@@ -101,6 +103,7 @@ jobs:
       TEST_PROFILE: full
       WIREMOCK_URL: http://localhost:8089
       PIPELINE_STAGE: Stage 3 - Integration tests (test)
+      COVERAGE_FILE: results/coverage.dat
     steps:
       - uses: actions/checkout@v4
 
@@ -238,6 +241,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write  # to push the gh-pages branch; only this job can write
+      actions: read    # to read how long each stage's job took, for the dashboard
     concurrency:
       group: gh-pages  # one publish at a time, so two runs cannot overwrite each other's report
       cancel-in-progress: false
@@ -260,6 +264,30 @@ jobs:
             if [ -d "$stage/allure-results" ]; then cp "$stage"/allure-results/* allure-results/; fi
           done
           ls stages
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Combine the stages' coverage
+        run: |
+          pip install -q "coverage==7.18.0"
+          shopt -s nullglob
+          files=(stages/*/coverage.dat)
+          if [ ${#files[@]} -gt 0 ]; then
+            COVERAGE_FILE=combined.dat coverage combine --keep "${files[@]}"
+            COVERAGE_FILE=combined.dat coverage json -q -o coverage.json
+            COVERAGE_FILE=combined.dat coverage report --format=total
+          fi
+
+      - name: Collect this run's measurements for the dashboard
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -sSf -H "Authorization: Bearer $GITHUB_TOKEN" -H "Accept: application/vnd.github+json" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs?per_page=50" \
+            -o jobs.json
+          python .github/scripts/collect_metrics.py stages --jobs jobs.json --coverage coverage.json -o metrics.json
 
       - uses: actions/setup-java@v4  # the Allure command line runs on Java
         with:
@@ -308,7 +336,9 @@ jobs:
           allure generate allure-results --clean -o report --report-name "Pipeline #$GITHUB_RUN_NUMBER"
 
       - name: Add it to the site and keep the last ${{ env.KEEP_RUNS }} runs
-        run: python3 .github/scripts/publish_report.py site report "$GITHUB_RUN_NUMBER" --keep "$KEEP_RUNS"
+        run: >-
+          python .github/scripts/publish_report.py site report "$GITHUB_RUN_NUMBER" --keep "$KEEP_RUNS"
+          --metrics metrics.json --dashboard .github/scripts/dashboard.html
 
       - name: Push the site to the gh-pages branch
         working-directory: site
@@ -328,4 +358,5 @@ jobs:
             echo
             echo "- This run: $PAGES_URL/runs/$GITHUB_RUN_NUMBER/"
             echo "- The last $KEEP_RUNS runs: $PAGES_URL/"
+            echo "- Dashboard, trends across runs: $PAGES_URL/dashboard.html"
           } >> "$GITHUB_STEP_SUMMARY"
