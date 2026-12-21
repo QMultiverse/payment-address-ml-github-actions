@@ -8,3 +8,6 @@ __pycache__/
 results/
 models/
 .idea/
+allure-results/
+allure-report/
+CLAUDE.md

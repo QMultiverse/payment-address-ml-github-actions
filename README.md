@@ -83,16 +83,31 @@ docker compose down
 ```
 
 Reports: add `--junitxml=results/junit.xml --html=results/report.html --self-contained-html --cov`.
+For an Allure report, add `--alluredir=results/allure-results`, then (with Java and the
+[Allure command line](https://allurereport.org/docs/install/)) run `allure serve results/allure-results`.
 
 ## GitHub Actions
 
 | Workflow | When | What |
 |---|---|---|
 | `pull-request.yml` | Every pull request and branch push | Lint, type check, fast profile on Python 3.12 and 3.13, coverage of at least 85%, reports saved |
-| `full-tests.yml` | Merges to `main`, nightly at 02:00 UTC, on request | WireMock started, Docker image built, full profile, reports saved |
+| `full-tests.yml` | Merges to `main`, nightly at 02:00 UTC, on request | WireMock started, Docker image built, full profile, reports saved, Allure report published |
 | `full-tests.yml` (live check) | Nightly, or on request | Checks the real reference service still matches the saved copy the mocks use |
 
 Each run shows a summary on its GitHub page, including the measured model accuracy.
+
+### Test reports on GitHub Pages
+
+Every full-profile run on `main` publishes an [Allure](https://allurereport.org/) report to GitHub Pages:
+**https://qmultiverse.github.io/payment-address-ml-github-actions/**
+
+- The page lists the last 10 runs, newest first, with their results; older reports are removed, like Jenkins'
+  build history. Each report's trend charts (results, durations, flaky tests) reach further back.
+- Acceptance scenarios appear under their feature, with each Given/When/Then step; the measured accuracy is shown
+  on the model-quality scenarios.
+- The reports live on the `gh-pages` branch, rewritten as a single commit on every publish
+  (`.github/scripts/publish_report.py`), so old reports do not build up in the repository.
+- Pull requests and other branches do not publish; their reports are downloadable from the run's page.
 
 ## Data and credits
 

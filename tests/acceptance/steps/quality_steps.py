@@ -6,6 +6,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
+import allure
 import pytest
 from pytest_bdd import given, parsers, then, when
 
@@ -15,6 +16,12 @@ from address_country.training_data import generate_addresses
 DATA = Path(__file__).parents[1] / "data"
 ROOT = Path(__file__).parents[3]
 NEW_SEED = 2024  # different from the training seed, so these addresses are new to the model
+
+
+def record_measure(record_property, name: str, value: str) -> None:
+    """Keep a measured result in junit.xml and show it in the Allure report."""
+    record_property(name, value)
+    allure.dynamic.parameter(name, value)
 
 
 @pytest.fixture(scope="session")
@@ -47,7 +54,7 @@ def predict_countries(model, labelled):
 def overall_accuracy(results, thresholds, data_set, record_property):
     accuracy = sum(expected == got for expected, got in results) / len(results)
     minimum = thresholds[data_set]["overall"]
-    record_property(f"{data_set} accuracy", f"{accuracy:.4f} (minimum {minimum})")  # shown in junit.xml
+    record_measure(record_property, f"{data_set} accuracy", f"{accuracy:.4f} (minimum {minimum})")
     assert accuracy >= minimum, f"accuracy {accuracy:.4f} is below the minimum {minimum}"
 
 
@@ -59,6 +66,6 @@ def every_country_accuracy(results, thresholds, data_set, record_property):
         right[expected] += expected == got
     accuracy = {country: right[country] / total[country] for country in total}
     minimum = thresholds[data_set]["every_country"]
-    record_property(f"{data_set} lowest country", f"{min(accuracy.values()):.4f} (minimum {minimum})")
+    record_measure(record_property, f"{data_set} lowest country", f"{min(accuracy.values()):.4f} (minimum {minimum})")
     below = {country: round(value, 4) for country, value in accuracy.items() if value < minimum}
     assert not below, f"countries below the minimum {minimum}: {below}"

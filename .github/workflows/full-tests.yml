@@ -54,6 +54,7 @@ jobs:
           --junitxml=results/junit.xml
           --html=results/report.html --self-contained-html
           --cov --cov-report=term --cov-report=xml:results/coverage.xml
+          --alluredir=results/allure-results
           --durations=10
 
       - name: Test summary
@@ -75,6 +76,102 @@ jobs:
       - name: Stop the containers
         if: always()
         run: docker compose down
+
+  # Turns the Allure results into a report on GitHub Pages and keeps the last 10, like Jenkins' build history.
+  # Only for main: branches and pull requests keep their reports as downloadable artifacts instead.
+  publish-report:
+    name: Publish the Allure report to GitHub Pages
+    needs: full-tests
+    if: >-
+      always() && github.ref == 'refs/heads/main'
+      && (needs.full-tests.result == 'success' || needs.full-tests.result == 'failure')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write  # to push the gh-pages branch; only this job can write
+    concurrency:
+      group: gh-pages  # one publish at a time, so two runs cannot overwrite each other's report
+      cancel-in-progress: false
+    env:
+      ALLURE_VERSION: "2.46.2"
+      ALLURE_SHA256: 43da085ce226c239c886d2818e4eec7be2a9a09ac0f3f42a6b092cdb27be696e
+      KEEP_RUNS: "10"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: full-test-reports
+          path: results
+
+      - uses: actions/setup-java@v4  # the Allure command line runs on Java
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Install the Allure command line
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/allure.zip" \
+            "https://repo.maven.apache.org/maven2/io/qameta/allure/allure-commandline/$ALLURE_VERSION/allure-commandline-$ALLURE_VERSION.zip"
+          echo "$ALLURE_SHA256  $RUNNER_TEMP/allure.zip" | sha256sum --check
+          unzip -q "$RUNNER_TEMP/allure.zip" -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/allure-$ALLURE_VERSION/bin" >> "$GITHUB_PATH"
+
+      - name: Get the reports already published
+        run: |
+          if git ls-remote --exit-code --heads origin gh-pages > /dev/null; then
+            git fetch --depth 1 origin gh-pages
+            git worktree add --detach site FETCH_HEAD
+          else
+            echo "No gh-pages branch yet: this is the first report."
+            git worktree add --detach site
+            git -C site rm -rqf .
+          fi
+
+      - name: Generate the report
+        run: |
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          pages_url="https://$owner.github.io/${GITHUB_REPOSITORY#*/}"
+          echo "PAGES_URL=$pages_url" >> "$GITHUB_ENV"
+          # the trend charts continue from the previous runs
+          if [ -d site/history ]; then cp -r site/history results/allure-results/history; fi
+          cat > results/allure-results/executor.json <<EOF
+          {"name": "GitHub Actions", "type": "github",
+           "url": "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions",
+           "buildOrder": $GITHUB_RUN_NUMBER, "buildName": "Full tests #$GITHUB_RUN_NUMBER",
+           "buildUrl": "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID",
+           "reportUrl": "$pages_url/runs/$GITHUB_RUN_NUMBER/", "reportName": "Allure report"}
+          EOF
+          {
+            echo "Profile=full (real model, WireMock, Docker image)"
+            echo "Branch=$GITHUB_REF_NAME"
+            echo "Commit=${GITHUB_SHA::7}"
+            echo "Trigger=$GITHUB_EVENT_NAME"
+          } > results/allure-results/environment.properties
+          allure generate results/allure-results --clean -o report --report-name "Full tests #$GITHUB_RUN_NUMBER"
+
+      - name: Add it to the site and keep the last ${{ env.KEEP_RUNS }} runs
+        run: python3 .github/scripts/publish_report.py site report "$GITHUB_RUN_NUMBER" --keep "$KEEP_RUNS"
+
+      - name: Push the site to the gh-pages branch
+        working-directory: site
+        run: |
+          # a single commit each time, so old reports do not pile up in the repository's history
+          git checkout -q --orphan "pages-$GITHUB_RUN_ID"
+          git add -A
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Allure report for Full tests #$GITHUB_RUN_NUMBER ($GITHUB_SHA)"
+          git push --force origin HEAD:gh-pages
+
+      - name: Link to the report
+        run: |
+          {
+            echo "### Allure report"
+            echo
+            echo "- This run: $PAGES_URL/runs/$GITHUB_RUN_NUMBER/"
+            echo "- The last $KEEP_RUNS runs: $PAGES_URL/"
+          } >> "$GITHUB_STEP_SUMMARY"
 
   live-check:
     name: Live check of the real reference data service
