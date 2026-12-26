@@ -1,0 +1,1 @@
+[{"values":["unit (dev), integration (test), staging checks (staging)"],"name":"Stages"},{"values":["main"],"name":"Branch"},{"values":["88494be"],"name":"Commit"},{"values":["push"],"name":"Trigger"}]

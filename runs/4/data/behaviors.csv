@@ -1,0 +1,6 @@
+"BROKEN","EPIC","FAILED","FEATURE","PASSED","SKIPPED","STORY","UNKNOWN"
+"0","","0","Model quality","2","0","","0"
+"0","","0","Predict the countries of the addresses in a file","4","0","","0"
+"0","","0","","54","1","","0"
+"0","","0","Check predictions against country reference data","8","0","","0"
+"0","","0","Predict the country of a payment address","8","0","","0"

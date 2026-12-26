@@ -1,0 +1,3 @@
+WARNING  address_country.reference:reference.py:82 Reference data attempt 1 failed: server error 503
+WARNING  address_country.reference:reference.py:82 Reference data attempt 2 failed: server error 503
+WARNING  address_country.reference:reference.py:82 Reference data attempt 3 failed: server error 503

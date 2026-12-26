@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard: payment address country</title>
+<!--
+  Trends across pipeline runs, drawn in the browser from data/history.json (one record per run, written by
+  .github/scripts/collect_metrics.py and publish_report.py). No libraries: plain SVG and JavaScript.
+-->
+<style>
+  .viz-root {
+    color-scheme: light;
+    --page: #f9f9f9; --surface-1: #ffffff; --text-primary: #191919; --text-secondary: #666666;
+    --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.10);
+    --series-1: #257de0; --series-2: #f47230; --series-3: #00b894; --series-4: #f2a600;
+    --good: #0aac23; --critical: #dc3c3d; --good-text: #006c10; --link: #1757ac;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .viz-root {
+      color-scheme: dark;
+      --page: #0b0b0b; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
+      --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+      --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05;
+      --good: #0aac23; --critical: #dc3c3d; --good-text: #53c556; --link: #84b9f3;
+    }
+  }
+  :root[data-theme="dark"] .viz-root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+    --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05;
+    --good: #0aac23; --critical: #dc3c3d; --good-text: #53c556; --link: #84b9f3;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .viz-root { background: var(--page); color: var(--text-primary); min-height: 100vh;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; }
+  main { max-width: 72rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  h1 { font-size: 1.4rem; margin: 0 0 .25rem; }
+  h2 { font-size: 1rem; margin: 0; }
+  p.sub, .note { color: var(--text-secondary); margin: .25rem 0 0; }
+  a { color: var(--link); }
+  nav { margin: .5rem 0 1.25rem; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: .75rem; margin-bottom: 1rem; }
+  .tile, .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; }
+  .tile { padding: .8rem 1rem; }
+  .tile .label { color: var(--text-secondary); font-size: .8rem; }
+  .tile .value { font-size: 1.6rem; font-weight: 600; margin-top: .2rem; }
+  .tile .detail { color: var(--text-secondary); font-size: .8rem; margin-top: .15rem; }
+  .status { display: inline-flex; align-items: center; gap: .35rem; }
+  .status .icon { display: inline-grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 50%;
+    color: #fff; font-size: .8rem; font-weight: 700; }
+  .icon.good { background: var(--good); } .icon.critical { background: var(--critical); }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr)); gap: 1rem; }
+  .card { padding: 1rem 1rem .75rem; margin-bottom: 1rem; position: relative; }
+  .card header { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; flex-wrap: wrap; }
+  .legend { display: flex; gap: 1rem; flex-wrap: wrap; color: var(--text-secondary); font-size: .8rem; margin: .5rem 0 0; }
+  .legend span { display: inline-flex; align-items: center; gap: .35rem; }
+  .key-line { width: 14px; height: 2px; border-radius: 1px; } .key-rect { width: 10px; height: 10px; border-radius: 2px; }
+  .key-dash { width: 14px; border-top: 1.5px dashed var(--text-secondary); }
+  .chart { width: 100%; margin-top: .5rem; }
+  .chart svg { display: block; width: 100%; overflow: visible; }
+  .chart text { fill: var(--text-secondary); font-size: 11px; font-variant-numeric: tabular-nums; }
+  .chart .end-label { fill: var(--text-primary); font-weight: 600; }
+  .hit { fill: transparent; cursor: pointer; outline: none; }
+  .hit:focus-visible { stroke: var(--text-secondary); stroke-width: 1; }
+  .cell { cursor: pointer; outline: none; }
+  .cell:hover, .cell:focus-visible, .bar:hover { filter: brightness(1.15); }
+  .tooltip { position: absolute; pointer-events: none; background: var(--surface-1); border: 1px solid var(--border);
+    border-radius: 8px; padding: .5rem .65rem; box-shadow: 0 4px 16px rgba(0,0,0,.15); font-size: .8rem;
+    min-width: 10rem; z-index: 2; display: none; }
+  .tooltip .title { color: var(--text-secondary); margin-bottom: .3rem; }
+  .tooltip .row { display: flex; align-items: center; gap: .45rem; margin-top: .15rem; }
+  .tooltip .row strong { font-variant-numeric: tabular-nums; }
+  .tooltip .row span.name { color: var(--text-secondary); }
+  details { margin-top: .5rem; color: var(--text-secondary); font-size: .8rem; }
+  details summary { cursor: pointer; }
+  table { border-collapse: collapse; width: 100%; font-size: .8rem; margin-top: .4rem; }
+  th, td { text-align: left; padding: .35rem .5rem; border-bottom: 1px solid var(--grid); color: var(--text-primary); }
+  th { color: var(--text-secondary); font-weight: 600; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .empty { color: var(--text-secondary); padding: 1rem 0; }
+  code { font-size: .78rem; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<main>
+  <h1>Dashboard: payment address country</h1>
+  <p class="sub" id="subtitle">Trends across pipeline runs on <code>main</code>.</p>
+  <nav><a href="./">Allure reports of the last 10 runs</a></nav>
+
+  <section class="tiles" id="tiles" aria-label="Latest figures"></section>
+
+  <section class="card" id="results-card">
+    <header><h2>Run results</h2><span class="note">Each square is a run; select one to open its report</span></header>
+    <div class="chart" id="results"></div>
+  </section>
+
+  <div class="grid2">
+    <section class="card" id="accuracy-card">
+      <header><h2>Model accuracy per run</h2><span class="note">Dashed: the agreed minimum</span></header>
+      <div class="legend" id="accuracy-legend"></div>
+      <div class="chart" id="accuracy"></div>
+      <details><summary>Table view</summary><div id="accuracy-table"></div></details>
+    </section>
+    <section class="card" id="coverage-card">
+      <header><h2>Code coverage per run</h2></header>
+      <p class="legend">Unit and integration stages combined, lines and branches</p>
+      <div class="chart" id="coverage"></div>
+      <details><summary>Table view</summary><div id="coverage-table"></div></details>
+    </section>
+  </div>
+
+  <section class="card" id="time-card">
+    <header><h2>Pipeline time per run, by stage</h2><span class="note">Seconds each stage's job took (release excluded: it waits for approval)</span></header>
+    <div class="legend" id="time-legend"></div>
+    <div class="chart" id="time"></div>
+    <details><summary>Table view</summary><div id="time-table"></div></details>
+  </section>
+
+  <section class="card">
+    <header><h2>Failing and flaky tests</h2><span class="note" id="failing-note"></span></header>
+    <div id="failing"></div>
+  </section>
+</main>
+</div>
+
+<script>
+"use strict";
+const theme = new URLSearchParams(location.search).get("theme");   // ?theme=light or ?theme=dark overrides the OS
+if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+const STAGES = [
+  { key: "build", name: "1. Build and check", color: "var(--series-1)" },
+  { key: "unit", name: "2. Unit tests", color: "var(--series-2)" },
+  { key: "integration", name: "3. Integration tests", color: "var(--series-3)" },
+  { key: "staging", name: "4. Staging checks", color: "var(--series-4)" },
+];
+const ACCURACY = [
+  { key: "generated_addresses accuracy", name: "Generated addresses", color: "var(--series-1)" },
+  { key: "real_style_addresses accuracy", name: "Real-style addresses", color: "var(--series-2)" },
+];
+const SVG = "http://www.w3.org/2000/svg";
+const PASS_RATE_WINDOW = 20;
+
+// ---- small helpers: every text from the data goes in with textContent, never innerHTML ----
+function el(tag, attrs = {}, text) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+function svgEl(tag, attrs = {}, text) {
+  const node = document.createElementNS(SVG, tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+const pct = (v, digits = 1) => v == null ? "–" : `${(v * 100).toFixed(digits)}%`;
+const secs = v => v == null ? "–" : v >= 90 ? `${Math.floor(v / 60)} min ${Math.round(v % 60)} s` : `${Math.round(v)} s`;
+const tickDigits = v => Math.abs(v * 100 - Math.round(v * 100)) < 1e-6 ? 0 : 1;
+const runLabel = run => `#${run.number}`;
+const lastRuns = n => n === 1 ? "the last run" : `the last ${n} runs`;
+const when = run => run.started ? new Date(run.started).toLocaleString(undefined,
+  { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
+function statusBadge(result) {
+  const good = result === "passed";
+  const wrap = el("span", { class: "status" });
+  wrap.append(el("span", { class: `icon ${good ? "good" : "critical"}`, "aria-hidden": "true" }, good ? "✓" : "✕"),
+              el("span", {}, good ? "Passed" : result === "failed" ? "Failed" : "Incomplete"));
+  return wrap;
+}
+function niceTicks(lo, hi, count = 4) {
+  const step0 = (hi - lo) / count, mag = 10 ** Math.floor(Math.log10(step0));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= step0);
+  const ticks = [], end = Math.ceil(hi / step - 1e-9) * step;   // the last tick is never below the data
+  for (let t = Math.floor(lo / step + 1e-9) * step; t <= end + 1e-9; t += step) ticks.push(+t.toFixed(10));
+  return ticks;
+}
+
+// ---- tooltip: one per card, values lead and names follow ----
+function tooltipFor(card) {
+  let tip = card.querySelector(".tooltip");
+  if (!tip) { tip = el("div", { class: "tooltip", role: "status" }); card.append(tip); }
+  return {
+    show(title, rows, x, y) {
+      tip.replaceChildren(el("div", { class: "title" }, title));
+      for (const r of rows) {
+        const row = el("div", { class: "row" });
+        if (r.color) row.append(el("span", { class: r.key || "key-line", style: `background:${r.color}` }));
+        row.append(el("strong", {}, r.value), el("span", { class: "name" }, r.name));
+        tip.append(row);
+      }
+      tip.style.display = "block";
+      const box = card.getBoundingClientRect(), w = tip.offsetWidth;
+      tip.style.left = `${Math.min(Math.max(x - box.left + 12, 8), box.width - w - 8)}px`;
+      tip.style.top = `${y - box.top + 12}px`;
+    },
+    hide() { tip.style.display = "none"; },
+  };
+}
+
+function tableView(target, headings, rows) {
+  const table = el("table");
+  const head = el("tr");
+  headings.forEach((h, i) => head.append(el("th", i ? { class: "n" } : {}, h)));
+  table.append(head);
+  for (const r of rows) {
+    const tr = el("tr");
+    r.forEach((v, i) => tr.append(el("td", i ? { class: "n" } : {}, v)));
+    table.append(tr);
+  }
+  target.replaceChildren(table);
+}
+
+// ---- line chart over runs, with optional dashed reference lines ----
+function lineChart(target, card, runs, series, refs, format, domain) {
+  const width = target.clientWidth || 600, height = 220, m = { top: 12, right: 64, bottom: 26, left: 44 };
+  const pw = width - m.left - m.right, ph = height - m.top - m.bottom;
+  const x = i => m.left + (runs.length === 1 ? pw / 2 : (i * pw) / (runs.length - 1));
+  const ticks = niceTicks(domain[0], domain[1]);
+  domain = [ticks[0], ticks[ticks.length - 1]];
+  const y = v => m.top + ph - ((v - domain[0]) / (domain[1] - domain[0])) * ph;
+  const svg = svgEl("svg", { viewBox: `0 0 ${width} ${height}`, role: "img",
+    "aria-label": `${series.map(s => s.name).join(" and ")} per run; the table view has every value` });
+
+  for (const t of ticks) {
+    svg.append(svgEl("line", { x1: m.left, x2: m.left + pw, y1: y(t), y2: y(t), stroke: "var(--grid)", "stroke-width": 1 }));
+    svg.append(svgEl("text", { x: m.left - 6, y: y(t) + 4, "text-anchor": "end" }, format(t, tickDigits(t))));
+  }
+  svg.append(svgEl("line", { x1: m.left, x2: m.left + pw, y1: m.top + ph, y2: m.top + ph, stroke: "var(--axis)", "stroke-width": 1 }));
+  const every = Math.max(1, Math.ceil(runs.length / Math.floor(pw / 44)));
+  runs.forEach((run, i) => { if (i % every === 0 || i === runs.length - 1)
+    svg.append(svgEl("text", { x: x(i), y: height - 6, "text-anchor": "middle" }, runLabel(run))); });
+
+  for (const ref of refs) {  // reference lines: dashed, secondary ink, named with their number
+    svg.append(svgEl("line", { x1: m.left, x2: m.left + pw, y1: y(ref.value), y2: y(ref.value),
+      stroke: "var(--text-secondary)", "stroke-width": 1.5, "stroke-dasharray": "6 4" }));
+    svg.append(svgEl("text", { x: m.left + pw + 6, y: y(ref.value) + 4 }, `${ref.short} ${format(ref.value, tickDigits(ref.value))}`));
+  }
+  for (const s of series) {
+    const points = runs.map((run, i) => [i, s.get(run)]).filter(([, v]) => v != null);
+    if (!points.length) continue;
+    svg.append(svgEl("path", { d: points.map(([i, v], k) => `${k ? "L" : "M"}${x(i)},${y(v)}`).join(""),
+      fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+    const [li, lv] = points[points.length - 1];
+    svg.append(svgEl("circle", { cx: x(li), cy: y(lv), r: 4, fill: s.color, stroke: "var(--surface-1)", "stroke-width": 2 }));
+    // the end label sits right of the last point; if it would run into a minimum's label, it moves above or below it
+    const labelX = x(li) + 8, reachesRefLabels = labelX + 44 > m.left + pw + 6;
+    let labelY = y(lv) + 4;
+    for (const r of refs) {
+      const ry = y(r.value);
+      if (reachesRefLabels && Math.abs(ry - y(lv)) < 14) labelY = y(lv) <= ry ? ry - 12 : ry + 18;
+    }
+    svg.append(svgEl("text", { x: labelX, y: labelY, class: "end-label" }, format(lv)));
+  }
+
+  // crosshair + one tooltip for every series at the run under the pointer; keyboard focus does the same
+  const cross = svgEl("line", { y1: m.top, y2: m.top + ph, stroke: "var(--axis)", "stroke-width": 1, visibility: "hidden" });
+  svg.append(cross);
+  const tip = tooltipFor(card);
+  const slot = runs.length === 1 ? pw : pw / (runs.length - 1);
+  runs.forEach((run, i) => {
+    const hit = svgEl("rect", { x: x(i) - slot / 2, y: m.top, width: slot, height: ph, class: "hit", tabindex: 0,
+      "aria-label": `${runLabel(run)}: ${series.map(s => `${s.name} ${format(s.get(run))}`).join(", ")}` });
+    const show = (cx, cy) => {
+      cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("visibility", "visible");
+      tip.show(`${runLabel(run)} · ${when(run)}`, [
+        ...series.map(s => ({ value: format(s.get(run)), name: s.name, color: s.color })),
+        ...refs.map(r => ({ value: format(r.value), name: r.name })),
+      ], cx, cy);
+    };
+    hit.addEventListener("pointermove", e => show(e.clientX, e.clientY));
+    hit.addEventListener("focus", () => { const b = hit.getBoundingClientRect(); show(b.left + b.width / 2, b.top); });
+    for (const ev of ["pointerleave", "blur"]) hit.addEventListener(ev, () => { cross.setAttribute("visibility", "hidden"); tip.hide(); });
+    hit.addEventListener("click", () => openRun(run));
+    hit.addEventListener("keydown", e => { if (e.key === "Enter") openRun(run); });
+    svg.append(hit);
+  });
+  target.replaceChildren(svg);
+}
+
+// ---- stacked columns: stage times per run ----
+function stackedColumns(target, card, runs, series) {
+  const width = target.clientWidth || 600, height = 240, m = { top: 12, right: 12, bottom: 26, left: 52 };
+  const pw = width - m.left - m.right, ph = height - m.top - m.bottom;
+  const totals = runs.map(run => series.reduce((sum, s) => sum + (s.get(run) || 0), 0));
+  const ticks = niceTicks(0, Math.max(60, ...totals));
+  const top = ticks[ticks.length - 1];
+  const y = v => m.top + ph - (v / top) * ph;
+  const band = pw / runs.length, bw = Math.min(24, band * 0.7);
+  const svg = svgEl("svg", { viewBox: `0 0 ${width} ${height}`, role: "img",
+    "aria-label": "Seconds per stage for each run; the table view has every value" });
+  for (const t of ticks) {
+    svg.append(svgEl("line", { x1: m.left, x2: m.left + pw, y1: y(t), y2: y(t), stroke: "var(--grid)", "stroke-width": 1 }));
+    svg.append(svgEl("text", { x: m.left - 6, y: y(t) + 4, "text-anchor": "end" }, secs(t)));
+  }
+  const tip = tooltipFor(card);
+  const every = Math.max(1, Math.ceil(runs.length / Math.floor(pw / 44)));
+  runs.forEach((run, i) => {
+    const cx = m.left + band * i + band / 2;
+    if (i % every === 0 || i === runs.length - 1)
+      svg.append(svgEl("text", { x: cx, y: height - 6, "text-anchor": "middle" }, runLabel(run)));
+    const group = svgEl("g", { class: "bar", tabindex: 0, style: "cursor:pointer;outline:none",
+      "aria-label": `${runLabel(run)}: ${series.map(s => `${s.name} ${secs(s.get(run))}`).join(", ")}` });
+    let base = 0;
+    const filled = series.filter(s => (s.get(run) || 0) > 0);
+    filled.forEach((s, k) => {
+      const v = s.get(run), y0 = y(base), y1 = y(base + v);
+      const gap = k ? 2 : 0, h = Math.max(0, y0 - y1 - gap), last = k === filled.length - 1;
+      const r = last ? Math.min(4, h, bw / 2) : 0;   // rounded data-end on the top segment only
+      const left = cx - bw / 2, right = cx + bw / 2, bottom = y0 - gap, topY = bottom - h;
+      group.append(svgEl("path", { fill: s.color, d:
+        `M${left},${bottom}V${topY + r}Q${left},${topY} ${left + r},${topY}H${right - r}Q${right},${topY} ${right},${topY + r}V${bottom}Z` }));
+      base += v;
+    });
+    group.append(svgEl("rect", { x: cx - band / 2, y: m.top, width: band, height: ph, fill: "transparent" }));
+    const show = (px, py) => tip.show(`${runLabel(run)} · ${when(run)} · total ${secs(totals[i])}`,
+      series.map(s => ({ value: secs(s.get(run)), name: s.name, color: s.color, key: "key-rect" })), px, py);
+    group.addEventListener("pointermove", e => show(e.clientX, e.clientY));
+    group.addEventListener("focus", () => { const b = group.getBoundingClientRect(); show(b.left + b.width / 2, b.top); });
+    for (const ev of ["pointerleave", "blur"]) group.addEventListener(ev, () => tip.hide());
+    group.addEventListener("click", () => openRun(run));
+    group.addEventListener("keydown", e => { if (e.key === "Enter") openRun(run); });
+    svg.append(group);
+  });
+  svg.append(svgEl("line", { x1: m.left, x2: m.left + pw, y1: m.top + ph, y2: m.top + ph, stroke: "var(--axis)", "stroke-width": 1 }));
+  target.replaceChildren(svg);
+}
+
+// ---- run results strip: status colour + icon, never colour alone ----
+function resultStrip(target, card, runs) {
+  const tip = tooltipFor(card);
+  const wrap = el("div", { style: "display:flex;flex-wrap:wrap;gap:4px;margin-top:.5rem", role: "list" });
+  for (const run of runs) {
+    const good = run.result === "passed";
+    const cell = el("span", { class: `cell icon ${good ? "good" : "critical"}`, role: "listitem", tabindex: 0,
+      style: "width:22px;height:22px;border-radius:5px;display:inline-grid;place-items:center;color:#fff;font-size:12px;font-weight:700",
+      "aria-label": `${runLabel(run)} ${run.result}, ${run.trigger}, commit ${run.commit}` }, good ? "✓" : "✕");
+    const failed = Object.values(run.stages || {}).reduce((n, s) => n + ((s.tests || {}).failed || 0), 0);
+    const show = (px, py) => tip.show(`${runLabel(run)} · ${when(run)}`, [
+      { value: run.result === "passed" ? "Passed" : run.result === "failed" ? "Failed" : "Incomplete", name: "result" },
+      { value: String(failed), name: "failed tests" },
+      { value: run.trigger, name: "trigger" }, { value: run.commit, name: "commit" }], px, py);
+    cell.addEventListener("pointermove", e => show(e.clientX, e.clientY));
+    cell.addEventListener("focus", () => { const b = cell.getBoundingClientRect(); show(b.left, b.bottom); });
+    for (const ev of ["pointerleave", "blur"]) cell.addEventListener(ev, () => tip.hide());
+    cell.addEventListener("click", () => openRun(run));
+    cell.addEventListener("keydown", e => { if (e.key === "Enter") openRun(run); });
+    wrap.append(cell);
+  }
+  target.replaceChildren(wrap);
+}
+
+let keptReports = new Set();
+function openRun(run) {
+  window.location.href = keptReports.has(run.number) ? `runs/${run.number}/` : run.run_url;
+}
+
+function legend(target, series, key) {
+  target.replaceChildren(...series.map(s => {
+    const item = el("span");
+    item.append(el("span", { class: key, style: `background:${s.color}` }), el("span", {}, s.name));
+    return item;
+  }));
+}
+
+function tile(label, value, detail, node) {
+  const t = el("div", { class: "tile" });
+  t.append(el("div", { class: "label" }, label));
+  const v = el("div", { class: "value" });
+  if (node) v.append(node); else v.textContent = value;
+  t.append(v);
+  if (detail) t.append(el("div", { class: "detail" }, detail));
+  return t;
+}
+
+function render(history) {
+  const runs = history.slice().sort((a, b) => a.number - b.number);
+  if (!runs.length) {
+    document.getElementById("tiles").replaceChildren(el("p", { class: "empty" }, "No runs recorded yet."));
+    return;
+  }
+  const last = runs[runs.length - 1];
+  const recent = runs.slice(-PASS_RATE_WINDOW);
+  const passRate = recent.filter(r => r.result === "passed").length / recent.length;
+  const measure = (run, key) => ((run.measures || {})[key] || {}).value;
+  const minimum = key => { for (const r of runs.slice().reverse()) { const m = (r.measures || {})[key]; if (m) return m.minimum; } return null; };
+  const stageTime = run => STAGES.reduce((s, st) => s + ((run.stages[st.key] || {}).seconds || 0), 0);
+  document.getElementById("subtitle").textContent =
+    runs.length === 1
+      ? `Trends across pipeline runs on main, from the first recorded run (${runLabel(last)}).`
+      : `Trends across the last ${runs.length} pipeline runs on main (${runLabel(runs[0])} to ${runLabel(last)}).`;
+
+  const accLast = ACCURACY.map(a => [a, measure(last, a.key), minimum(a.key)]);
+  document.getElementById("tiles").replaceChildren(
+    tile("Last run", null, `${runLabel(last)} · ${when(last)} · ${last.trigger}`, statusBadge(last.result)),
+    tile(`Pass rate, ${lastRuns(recent.length)}`, pct(passRate, 0), `${recent.filter(r => r.result === "passed").length} of ${recent.length} passed`),
+    ...accLast.map(([a, v, min]) => tile(`Accuracy: ${a.name.toLowerCase()}`, pct(v), min == null ? "" : `minimum ${pct(min, 0)}`)),
+    tile("Coverage", last.coverage == null ? "–" : `${last.coverage.toFixed(1)}%`, "unit + integration"),
+    tile("Pipeline time", secs(stageTime(last)), "stages 1–4, last run"),
+  );
+
+  resultStrip(document.getElementById("results"), document.getElementById("results-card"), runs);
+
+  const accSeries = ACCURACY.map(a => ({ ...a, get: run => measure(run, a.key) }));
+  const accRefs = ACCURACY.map(a => ({ name: `minimum, ${a.name.toLowerCase()}`, short: "min", value: minimum(a.key) }))
+    .filter(r => r.value != null);
+  const accValues = [...runs.flatMap(r => accSeries.map(s => s.get(r))), ...accRefs.map(r => r.value)].filter(v => v != null);
+  legend(document.getElementById("accuracy-legend"), accSeries, "key-line");
+  if (accRefs.length) {
+    const dash = el("span"); dash.append(el("span", { class: "key-dash" }), el("span", {}, "minimum"));
+    document.getElementById("accuracy-legend").append(dash);
+  }
+  const lo = Math.max(0, Math.floor((Math.min(...accValues) - 0.02) * 20) / 20);
+  lineChart(document.getElementById("accuracy"), document.getElementById("accuracy-card"), runs, accSeries, accRefs,
+    (v, d) => pct(v, d), [lo, 1]);
+  tableView(document.getElementById("accuracy-table"), ["Run", ...accSeries.map(s => s.name)],
+    runs.slice().reverse().map(r => [runLabel(r), ...accSeries.map(s => pct(s.get(r)))]));
+
+  const covSeries = [{ name: "Coverage", color: "var(--series-1)", get: r => r.coverage == null ? null : r.coverage / 100 }];
+  const covValues = runs.map(r => covSeries[0].get(r)).filter(v => v != null);
+  lineChart(document.getElementById("coverage"), document.getElementById("coverage-card"), runs, covSeries, [],
+    (v, d) => pct(v, d), [covValues.length ? Math.max(0, Math.floor((Math.min(...covValues) - 0.05) * 20) / 20) : 0, 1]);
+  tableView(document.getElementById("coverage-table"), ["Run", "Coverage"],
+    runs.slice().reverse().map(r => [runLabel(r), pct(covSeries[0].get(r))]));
+
+  const timeSeries = STAGES.map(s => ({ ...s, get: run => (run.stages[s.key] || {}).seconds }));
+  legend(document.getElementById("time-legend"), timeSeries, "key-rect");
+  stackedColumns(document.getElementById("time"), document.getElementById("time-card"), runs, timeSeries);
+  tableView(document.getElementById("time-table"), ["Run", ...timeSeries.map(s => s.name), "Total"],
+    runs.slice().reverse().map(r => [runLabel(r), ...timeSeries.map(s => secs(s.get(r))), secs(stageTime(r))]));
+
+  // failing tests across the window; flaky = failed in some runs and passed in later ones
+  const counts = new Map();
+  runs.forEach(run => (run.failed_tests || []).forEach(t => {
+    const c = counts.get(t) || { failures: 0, last: run };
+    c.failures += 1; c.last = run; counts.set(t, c);
+  }));
+  document.getElementById("failing-note").textContent = `Across ${lastRuns(runs.length)}`;
+  const target = document.getElementById("failing");
+  if (!counts.size) { target.replaceChildren(el("p", { class: "empty" }, "No test has failed in these runs.")); return; }
+  const rows = [...counts.entries()].sort((a, b) => b[1].failures - a[1].failures).map(([name, c]) => {
+    const flaky = runs.some(r => r.number > c.last.number && r.result === "passed");
+    return [name, String(c.failures), runLabel(c.last), flaky ? "passing again (possibly flaky)" : "still failing"];
+  });
+  tableView(target, ["Test", "Failures", "Last failed", "Since then"], rows);
+}
+
+Promise.all([
+  fetch("data/history.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : []),
+  fetch("runs.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : []).catch(() => []),
+]).then(([history, kept]) => {
+  keptReports = new Set(kept.map(r => r.number));
+  render(history);
+  let timer;
+  window.addEventListener("resize", () => { clearTimeout(timer); timer = setTimeout(() => render(history), 150); });
+}).catch(() => {
+  document.getElementById("tiles").replaceChildren(el("p", { class: "empty" }, "The run history could not be loaded."));
+});
+</script>
+</body>
+</html>

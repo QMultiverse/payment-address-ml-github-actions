@@ -1,0 +1,1 @@
+Wrote 1 predictions to /tmp/pytest-of-runner/pytest-0/test_results_are_written_unver0/out.csv
