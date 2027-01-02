@@ -1,0 +1,2 @@
+Trained on 1600 addresses in 3.0 s -> /tmp/pytest-of-runner/pytest-0/trained0/first.joblib
+Trained on 1600 addresses in 2.6 s -> /tmp/pytest-of-runner/pytest-0/trained0/second.joblib
